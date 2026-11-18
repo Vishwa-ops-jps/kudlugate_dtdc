@@ -103,11 +103,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if (authSlot) {
     const user = Session.getUser();
     if (user && user.role === 'customer') {
-      authSlot.innerHTML = `<a href="/dashboard.html">My Account</a><a href="#" data-logout class="cta">Log Out</a>`;
-    } else if (user) {
-      authSlot.innerHTML = `<a href="#" data-logout class="cta">Log Out</a>`;
+      authSlot.innerHTML = `<a href="/dashboard.html" class="nav-account-pill">My Account</a><a href="#" data-logout class="nav-logout-link" title="Log Out">Sign Out</a>`;
+    } else if (user && (user.role === 'staff' || user.role === 'admin')) {
+      authSlot.innerHTML = `<a href="/admin/dashboard.html" class="nav-account-pill staff-pill">Staff Portal</a><a href="#" data-logout class="nav-logout-link" title="Log Out">Sign Out</a>`;
     } else {
-      authSlot.innerHTML = `<a href="/login.html">Log In</a><a href="/register.html" class="cta">Sign Up</a>`;
+      authSlot.innerHTML = `<a href="/login.html" class="nav-login-link">Log In</a><a href="/admin/login.html" class="nav-staff-link" title="Staff Portal">Staff</a>`;
     }
     const logoutLink = authSlot.querySelector('[data-logout]');
     if (logoutLink) logoutLink.addEventListener('click', (e) => { e.preventDefault(); Session.logout(); });
