@@ -80,7 +80,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="/css/style.css?v=73">
+<link rel="stylesheet" href="/css/style.css?v=74">
 <script>
   (function() {
     var params = new URLSearchParams(window.location.search);
@@ -144,21 +144,16 @@
   <canvas id="hero-canvas" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
-        <span class="eyebrow" style="color:#ffffff;margin-bottom:0;letter-spacing:0.08em;font-weight:700;">AUTHORIZED DTDC FRANCHISE · BENGALURU</span>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;">
+        <span class="eyebrow" style="color:#ffffff;margin-bottom:0;">Kudlu · Bengaluru</span>
         <div class="hero-live-pill notranslate" id="hero-live-badge" style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.14);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.28);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;color:#fff;">
           <span class="status-pulse-dot" style="background:#22c55e;"></span>
           <span id="hero-live-status-text">Store Open · Mon–Sat 9:30 AM–8:30 PM</span>
         </div>
       </div>
-      <h1 style="font-size:clamp(30px, 3.8vw, 46px);line-height:1.15;letter-spacing:-0.02em;margin-bottom:16px;">
-        Enterprise Logistics, Corporate Shipping &amp; Express Courier
-      </h1>
-      <p class="lead" style="font-size:16px;line-height:1.6;max-width:580px;color:#E2E8F0;margin-bottom:24px;">
-        Your trusted DTDC logistics hub in Kudlu Gate. Serving businesses, IT tech parks &amp; residents with scheduled <strong>8:00 PM daily van dispatch</strong>, consolidated GST invoicing, and global express air transit.
-      </p>
-      
-      <div class="trust-badges" style="display:flex;gap:16px;flex-wrap:wrap;">
+      <h1>DK Enterprise<br><span style="color:var(--amber);">Kudlu New Franchise</span></h1>
+      <p class="lead">Domestic &amp; national courier services — fast, safe, and fully tracked from booking to doorstep.</p>
+      <div class="trust-badges">
         <span class="badge-item">
           <span class="badge-icon-box shield-icon">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -166,503 +161,491 @@
               <path d="M9 12l2 2 4-4"/>
             </svg>
           </span>
-          100% Insured &amp; Tracked
+          Safe Delivery
         </span>
         <span class="badge-item">
           <span class="badge-icon-box clock-icon">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9"/>
               <polyline points="12 7 12 12 15 15"/>
+              <path d="M16 2l4 4"/>
+              <path d="M8 2L4 6"/>
             </svg>
           </span>
-          Daily 8 PM Direct Hub Dispatch
+          On-Time Service
         </span>
         <span class="badge-item">
           <span class="badge-icon-box support-icon">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
-              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/>
+              <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
             </svg>
           </span>
-          Dedicated B2B Accounts
+          Responsive Support
         </span>
       </div>
     </div>
+    <div class="waybill scroll-reveal" id="hero-track-widget">
+      <span class="tid-label">Track Your Parcel</span>
+      <p style="font-size:14px;color:var(--grey);margin:10px 0 14px;">Track your shipment live with your booking ID.</p>
+      <a href="https://www.dtdc.com/track-your-shipment/" target="_blank" rel="noopener noreferrer" class="btn amber block">Track Now</a>
+      <div class="perforation"></div>
+      <p style="font-size:12px;color:var(--grey);margin:0 0 12px;">Keep your tracking ID from the booking receipt handy.</p>
+      <button type="button" onclick="if(typeof window.openLocationPicker==='function')window.openLocationPicker();" class="btn outline block small" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;padding:8px 12px;border-color:#CBD5E1;color:var(--ink);">
+        <span>📍</span> Request Pickup by Map Pin
+      </button>
+    </div>
+  </div>
+</section>
 
-    <!-- Quick Action / Tracking Portal -->
-    <div class="waybill scroll-reveal" id="hero-track-widget" style="background:#ffffff;border-radius:18px;box-shadow:0 16px 40px rgba(12,35,64,0.22);border:1px solid #E2E8F0;padding:26px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-        <span class="tid-label" style="font-size:16px;font-weight:700;color:#0C2340;margin:0;">Track Consignment</span>
-        <span style="font-size:11px;font-weight:700;background:#DCFCE7;color:#166534;padding:3px 8px;border-radius:12px;">DTDC LIVE</span>
+<section class="wrap diwali-section-wrap" style="padding-top: 14px; padding-bottom: 24px;">
+  <div class="diwali-festive-card">
+    <div class="diwali-card-glow"></div>
+    <div class="diwali-card-inner">
+      <div class="diwali-card-badge">
+        <span class="diwali-diya-icon">🪔</span>
+        <span class="diwali-badge-text">DIWALI FESTIVAL SPECIAL · 2026</span>
+        <span class="diwali-sparkle-icon">✨</span>
       </div>
-      <p style="font-size:13px;color:#64748B;margin:0 0 14px;">Instant live consignment status from booking to doorstep.</p>
-      
-      <a href="https://www.dtdc.com/track-your-shipment/" target="_blank" rel="noopener noreferrer" class="btn block" style="background:#E31837;color:#fff;font-weight:700;font-size:14px;padding:12px;border-radius:8px;text-align:center;text-decoration:none;box-shadow:0 4px 14px rgba(227,24,55,0.35);">
-        🔍 Track Your Shipment &rarr;
-      </a>
-
-      <div class="perforation" style="margin:16px 0;border-top:1px dashed #CBD5E1;"></div>
-
-      <div style="display:flex;flex-direction:column;gap:8px;">
-        <button type="button" onclick="if(typeof window.openLocationPicker==='function')window.openLocationPicker();" class="btn outline block small" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;padding:9px 12px;border-color:#CBD5E1;color:#0F172A;font-weight:600;border-radius:8px;">
-          <span>📍</span> Request Doorstep Pickup by Map Pin
-        </button>
-        <a href="https://wa.me/916366118850?text=Hello%20DK%20Enterprise%20Kudlu%2C%20I%20want%20to%20book%20a%20doorstep%20courier%20pickup." target="_blank" rel="noopener noreferrer" class="btn block small" style="display:flex;align-items:center;justify-content:center;gap:6px;background:#25D366;color:#ffffff;font-weight:700;font-size:13px;padding:9px 12px;border-radius:8px;text-decoration:none;">
-          <span>💬</span> WhatsApp Instant Pickup
+      <h3 class="diwali-card-title">Send Homemade Sweets, Dry Fruits &amp; Festival Gifts Across India</h3>
+      <p class="diwali-card-desc">Celebrating Deepavali away from home? Ship sweets, snacks, festival attire &amp; gift hampers to your loved ones with tamper-proof packaging, waterproof bubble wrap &amp; express doorstep collection across Kudlu Gate &amp; Kudlu Main Road!</p>
+      <div class="diwali-card-actions">
+        <a href="https://wa.me/916366118850?text=Hello%20DK%20Enterprise%2C%20I%20want%20to%20send%20Diwali%20festival%20sweets%20and%20gifts.%20Please%20arrange%20pickup." target="_blank" rel="noopener noreferrer" class="btn diwali-cta-btn">
+          <span>🪔</span> Book Diwali Sweets Pickup
+        </a>
+        <a href="tel:+916366118850" class="btn outline diwali-cta-call">
+          <span>📞</span> Call +91 63661 18850
         </a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Corporate Proof Points Metrics Bar -->
-<div class="wrap">
-  <div class="hero-proof-bar">
-    <div class="proof-card">
-      <div class="proof-icon-box" style="background:#EFF6FF;color:#2563EB;">📦</div>
-      <div>
-        <div class="proof-number">50,000+</div>
-        <div class="proof-label">Consignments Delivered</div>
-      </div>
-    </div>
-    <div class="proof-card">
-      <div class="proof-icon-box" style="background:#F0FDF4;color:#16A34A;">🌍</div>
-      <div>
-        <div class="proof-number">220+</div>
-        <div class="proof-label">Global Destinations</div>
-      </div>
-    </div>
-    <div class="proof-card">
-      <div class="proof-icon-box" style="background:#FEF2F2;color:#DC2626;">🚐</div>
-      <div>
-        <div class="proof-number">8:00 PM</div>
-        <div class="proof-label">Daily Direct Van Dispatch</div>
-      </div>
-    </div>
-    <div class="proof-card">
-      <div class="proof-icon-box" style="background:#FFFBEB;color:#D97706;">⭐</div>
-      <div>
-        <div class="proof-number">4.9 / 5.0</div>
-        <div class="proof-label">Verified Google Reviews</div>
-      </div>
-    </div>
+<section class="wrap">
+  <div class="section-head" style="text-align:center;max-width:100%;margin:0 auto 18px;">
+    <span class="eyebrow">What we offer</span>
+    <h2>Our Services</h2>
   </div>
-</div>
-
-<!-- Core Enterprise Logistics Services Grid (6 Balanced Cards) -->
-<section class="wrap scroll-reveal" style="padding-top:10px;padding-bottom:38px;">
-  <div class="section-head" style="text-align:center;max-width:760px;margin:0 auto 30px;">
-    <span class="eyebrow" style="color:#E31837;font-weight:700;letter-spacing:0.1em;">OUR LOGISTICS CAPABILITIES</span>
-    <h2 style="font-size:clamp(24px,2.8vw,34px);margin:6px 0 10px;">End-to-End Courier &amp; Cargo Solutions</h2>
-    <p style="font-size:15px;color:#64748B;margin:0;">Engineered for seamless supply chain delivery, from urgent metro documents to multi-ton commercial freight.</p>
-  </div>
-
-  <div class="corp-services-grid">
-    <!-- Card 1: Domestic Express Air -->
-    <div class="corp-service-card">
-      <div>
-        <div class="corp-card-header">
-          <div class="corp-card-icon" style="background:#EFF6FF;color:#2563EB;">✈️</div>
-          <span class="corp-card-tag" style="background:#DBEAFE;color:#1E40AF;">Air Priority</span>
+  <div class="services-list">
+      <a href="/international.html" class="service-bullet-item" style="text-decoration:none;color:inherit;">
+        <div class="bullet-icon icon-international" style="background:#EEF2FF;color:#4F46E5;">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
         </div>
-        <div class="corp-card-body">
-          <h3>Domestic Express Air</h3>
-          <p>Next-day and 48-hour flight delivery to major metros (Delhi, Mumbai, Kolkata, Chennai, Hyderabad, Pune) across 14,000+ Indian pincodes.</p>
+        <div class="bullet-content">
+          <h4>International Delivery</h4>
+        </div>
+      </a>
+
+      <div class="service-bullet-item">
+        <div class="bullet-icon icon-domestic">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="3" width="15" height="13"/>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+            <circle cx="5.5" cy="18.5" r="2.5"/>
+            <circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+        </div>
+        <div class="bullet-content">
+          <h4>Domestic Delivery</h4>
         </div>
       </div>
-      <a href="https://wa.me/916366118850?text=Hello%20DK%20Enterprise%2C%20I%20need%20Express%20Domestic%20Air%20courier%20booking." target="_blank" rel="noopener noreferrer" class="corp-card-action">
-        Book Express Courier &rarr;
-      </a>
-    </div>
 
-    <!-- Card 2: Surface & Commercial Cargo -->
-    <div class="corp-service-card">
-      <div>
-        <div class="corp-card-header">
-          <div class="corp-card-icon" style="background:#F0FDF4;color:#16A34A;">🚛</div>
-          <span class="corp-card-tag" style="background:#DCFCE7;color:#166534;">Heavy Freight</span>
+      <div class="service-bullet-item">
+        <div class="bullet-icon icon-ecommerce">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"/>
+            <circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
         </div>
-        <div class="corp-card-body">
-          <h3>Surface Cargo &amp; Bulk Freight</h3>
-          <p>Economical surface transport for heavy cartons, machinery components, inventory boxes, and commercial freight with volumetric slab discounts.</p>
+        <div class="bullet-content">
+          <h4>E-Commerce Solutions</h4>
         </div>
       </div>
-      <a href="/b2b.html" class="corp-card-action">
-        View Cargo Solutions &rarr;
-      </a>
-    </div>
 
-    <!-- Card 3: B2B Corporate Accounts -->
-    <div class="corp-service-card">
-      <div>
-        <div class="corp-card-header">
-          <div class="corp-card-icon" style="background:#FAF5FF;color:#7E22CE;">🏢</div>
-          <span class="corp-card-tag" style="background:#F3E8FF;color:#6B21A8;">Corporate GST</span>
+      <div class="service-bullet-item">
+        <div class="bullet-icon icon-document">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <line x1="10" y1="9" x2="8" y2="9"/>
+          </svg>
         </div>
-        <div class="corp-card-body">
-          <h3>B2B Corporate Accounts</h3>
-          <p>Consolidated monthly GST tax invoicing (ITC compliance), scheduled 8:00 PM evening van collection, and dedicated account manager for offices and brands.</p>
+        <div class="bullet-content">
+          <h4>Document Services</h4>
         </div>
       </div>
-      <a href="/b2b.html" class="corp-card-action">
-        Open Corporate Account &rarr;
-      </a>
-    </div>
 
-    <!-- Card 4: Worldwide International Courier -->
-    <div class="corp-service-card">
-      <div>
-        <div class="corp-card-header">
-          <div class="corp-card-icon" style="background:#EEF2FF;color:#4338CA;">🌍</div>
-          <span class="corp-card-tag" style="background:#E0E7FF;color:#3730A3;">220+ Countries</span>
+      <div class="service-bullet-item">
+        <div class="bullet-icon icon-cargo">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
         </div>
-        <div class="corp-card-body">
-          <h3>Worldwide International Courier</h3>
-          <p>Express air cargo to USA, UK, Canada, Australia, UAE, Europe &amp; Singapore. Doctor-prescribed medicine shipping, NRI foods, and customs clearance.</p>
+        <div class="bullet-content">
+          <h4>Bulk Cargo</h4>
         </div>
       </div>
-      <a href="/international.html" class="corp-card-action">
-        International Guidelines &rarr;
-      </a>
-    </div>
 
-    <!-- Card 5: Student & IT Relocation -->
-    <div class="corp-service-card">
-      <div>
-        <div class="corp-card-header">
-          <div class="corp-card-icon" style="background:#FFFBEB;color:#D97706;">🎒</div>
-          <span class="corp-card-tag" style="background:#FEF3C7;color:#92400E;">Room-to-Room</span>
+      <div class="service-bullet-item">
+        <div class="bullet-icon icon-ledger">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
         </div>
-        <div class="corp-card-body">
-          <h3>Student &amp; IT Relocation Cargo</h3>
-          <p>Moving out of Bengaluru? Transport heavy luggage, study materials, desktop monitors &amp; household goods safely with economical per-kg rates.</p>
+        <div class="bullet-content">
+          <h4>Live Status Ledger</h4>
         </div>
       </div>
-      <a href="/relocation.html" class="corp-card-action">
-        Relocation Calculator &rarr;
-      </a>
-    </div>
 
-    <!-- Card 6: Doorstep Pickup & Professional Packaging -->
-    <div class="corp-service-card">
-      <div>
-        <div class="corp-card-header">
-          <div class="corp-card-icon" style="background:#FEF2F2;color:#DC2626;">📦</div>
-          <span class="corp-card-tag" style="background:#FEE2E2;color:#991B1B;">Doorstep Pickup</span>
+      <div class="service-bullet-item">
+        <div class="bullet-icon icon-alerts">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
         </div>
-        <div class="corp-card-body">
-          <h3>Certified Packaging Counter</h3>
-          <p>In-store and on-demand professional packing: heavy-duty corrugated cartons, 3-layer bubble wrap, edge protectors, and moisture-proof stretch wrap.</p>
+        <div class="bullet-content">
+          <h4>Email &amp; SMS Alerts</h4>
         </div>
       </div>
-      <a href="https://wa.me/916366118850?text=Hello%20DK%20Enterprise%2C%20I%20need%20doorstep%20rider%20pickup%20and%20packing." target="_blank" rel="noopener noreferrer" class="corp-card-action">
-        Schedule Packaging Rider &rarr;
-      </a>
     </div>
-  </div>
 </section>
 
-<!-- Enterprise & B2B Executive Showcase Section -->
-<section class="wrap scroll-reveal" style="padding-top:10px;padding-bottom:34px;">
-  <div class="b2b-executive-panel">
-    <div class="b2b-executive-grid">
-      <div>
-        <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(227,24,55,0.25);border:1px solid rgba(227,24,55,0.5);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;color:#FCA5A5;margin-bottom:12px;">
-          <span>🏢</span> B2B CORPORATE &amp; E-COMMERCE LOGISTICS
+<section class="wrap scroll-reveal" style="padding-top:10px;padding-bottom:30px;">
+  <div class="specialized-container" style="border:1.5px solid #0C2340;border-radius:18px;padding:32px 28px;box-shadow:0 6px 24px rgba(12,35,64,0.08);">
+    <div style="text-align:center;max-width:720px;margin:0 auto 28px;">
+      <span class="eyebrow" style="color:#E31837;font-weight:700;letter-spacing:0.1em;">SPECIALIZED LOGISTICS</span>
+      <h3 style="font-size:clamp(22px,2.6vw,30px);margin:6px 0 8px;">Tailored Solutions for Businesses &amp; Relocators</h3>
+      <p style="font-size:14.5px;margin:0;">Exclusive commercial rates for local brands and economical surface cargo for city shifting.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:20px;">
+      <!-- B2B Card -->
+      <div class="specialized-card-b2b" style="border:1.5px solid #0C2340;border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 16px rgba(12,35,64,0.06);transition:all 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+        <div>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+            <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);box-shadow:0 4px 14px rgba(37,99,235,0.45);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+            </div>
+            <div>
+              <h4 style="margin:0;font-size:17.5px;">Corporate &amp; E-Commerce B2B</h4>
+              <span style="font-size:12px;color:#16A34A;font-weight:700;">Daily Doorstep Evening Pickups</span>
+            </div>
+          </div>
+          <p style="font-size:13.5px;line-height:1.55;margin:0 0 20px;">Online seller, startup, or office? Ship with consolidated monthly GST billing, commercial volume discounts, and dedicated account management.</p>
         </div>
-        <h2 style="font-size:clamp(22px,2.6vw,32px);color:#ffffff;line-height:1.25;margin:0 0 10px;">
-          Designed for Companies, Tech Offices &amp; E-Commerce Sellers
-        </h2>
-        <p style="font-size:14.5px;color:#CBD5E1;line-height:1.6;margin:0;">
-          When approaching businesses in Kudlu Gate and Electronic City, DK Enterprise delivers an enterprise-tier logistics backbone backed by the DTDC national express network.
-        </p>
-
-        <div class="b2b-pillars-grid">
-          <div class="b2b-pillar-item">
-            <span class="p-icon">📄</span>
-            <div>
-              <h4>Consolidated Monthly GST Invoicing</h4>
-              <p>100% ITC tax credit compliance. One unified monthly invoice — zero petty cash headaches.</p>
-            </div>
-          </div>
-
-          <div class="b2b-pillar-item">
-            <span class="p-icon">🚐</span>
-            <div>
-              <h4>Scheduled 8:00 PM Evening Van Collection</h4>
-              <p>Daily dedicated van pickup directly from your office, clinic, or warehouse before hub cutoff.</p>
-            </div>
-          </div>
-
-          <div class="b2b-pillar-item">
-            <span class="p-icon">💰</span>
-            <div>
-              <h4>Volume Commercial Slab Discounts</h4>
-              <p>Special commercial contracted rates based on your monthly dispatch volume.</p>
-            </div>
-          </div>
-
-          <div class="b2b-pillar-item">
-            <span class="p-icon">💻</span>
-            <div>
-              <h4>Anti-Static IT &amp; Laptop Packaging</h4>
-              <p>Certified packaging boxes with high-density foam &amp; tamper-evident security flyers.</p>
-            </div>
-          </div>
-        </div>
-
-        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-          <a href="/b2b.html" class="btn" style="background:#E31837;color:#ffffff;font-weight:700;padding:12px 24px;border-radius:8px;text-decoration:none;font-size:14px;box-shadow:0 4px 16px rgba(227,24,55,0.4);">
-            Explore Corporate Solutions &rarr;
-          </a>
-          <a href="https://wa.me/916366118850?text=Hello%20DK%20Enterprise%20B2B%20Desk%2C%20our%20company%20wants%20to%20open%20a%20corporate%20courier%20account." target="_blank" rel="noopener noreferrer" class="btn outline" style="border-color:rgba(255,255,255,0.4);color:#ffffff;padding:12px 20px;border-radius:8px;font-size:14px;text-decoration:none;">
-            💬 Speak to Corporate Desk
-          </a>
-        </div>
+        <a href="/b2b.html" class="btn block" style="background:#0C2340;color:#fff;text-align:center;font-weight:600;font-size:13.5px;padding:11px 16px;border-radius:8px;text-decoration:none;">Explore B2B Solutions →</a>
       </div>
 
-      <!-- Right Card: Quick B2B Account Onboarding Box -->
-      <div style="background:#ffffff;border-radius:16px;padding:26px;color:#0F172A;box-shadow:0 10px 30px rgba(0,0,0,0.18);">
-        <span style="font-size:11px;font-weight:800;color:#2563EB;text-transform:uppercase;letter-spacing:0.06em;">CORPORATE ONBOARDING</span>
-        <h3 style="font-size:18px;margin:6px 0 10px;color:#0C2340;">Quick Business Setup</h3>
-        <p style="font-size:13px;color:#64748B;line-height:1.55;margin:0 0 16px;">
-          Set up your corporate billing account in under 24 hours. Send regular office dispatches, IT hardware, and client consignments effortlessly.
-        </p>
+      <!-- Relocation Card -->
+      <div class="specialized-card-relocation" style="border:1.5px solid #F59E0B;border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 16px rgba(245,158,11,0.08);transition:all 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+        <div>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+            <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg, #F59E0B 0%, #D97706 100%);box-shadow:0 4px 14px rgba(245,158,11,0.45);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+            </div>
+            <div>
+              <h4 style="margin:0;font-size:17.5px;">Student &amp; IT Luggage Relocation</h4>
+              <span style="font-size:12px;color:#D97706;font-weight:700;">Cheap Per-Kg Surface Cargo</span>
+            </div>
+          </div>
+          <p style="font-size:13.5px;line-height:1.55;margin:0 0 20px;">Moving out of Bangalore? Skip hefty airline baggage charges. Send heavy luggage, suitcases, study books, and monitors with free doorstep pickup from your flat or PG.</p>
+        </div>
+        <a href="/relocation.html" class="btn block" style="background:#E31837;color:#fff;text-align:center;font-weight:600;font-size:13.5px;padding:11px 16px;border-radius:8px;text-decoration:none;">Book Luggage Pickup →</a>
+      </div>
 
-        <ul style="padding-left:18px;margin:0 0 20px;font-size:12.5px;color:#334155;line-height:1.7;">
-          <li>GSTIN-linked account creation</li>
-          <li>Scheduled rider or van dispatch at 8 PM</li>
-          <li>Dedicated WhatsApp account manager</li>
-          <li>Digital dispatch ledger &amp; tracking</li>
-        </ul>
-
-        <a href="/b2b.html#b2b-form" class="btn block" style="background:#0C2340;color:#ffffff;text-align:center;font-weight:700;font-size:13.5px;padding:11px;border-radius:8px;text-decoration:none;">
-          Apply for Business Account &rarr;
-        </a>
+      <!-- International Card -->
+      <div class="specialized-card-intl" style="border:1.5px solid #2563EB;border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 16px rgba(37,99,235,0.08);transition:all 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+        <div>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+            <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);box-shadow:0 4px 14px rgba(37,99,235,0.45);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </div>
+            <div>
+              <h4 style="margin:0;font-size:17.5px;">Worldwide International Courier</h4>
+              <span style="font-size:12px;color:#2563EB;font-weight:700;">USA, UK, Canada, UAE &amp; 220+ Countries</span>
+            </div>
+          </div>
+          <p style="font-size:13.5px;line-height:1.55;margin:0 0 20px;">Send doctor-prescribed medicines, homemade sweets &amp; snacks, university documents, and commercial export cargo with complete customs paperwork clearance.</p>
+        </div>
+        <a href="/international.html" class="btn block" style="background:#0C2340;color:#fff;text-align:center;font-weight:600;font-size:13.5px;padding:11px 16px;border-radius:8px;text-decoration:none;">International Services &rarr;</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Kudlu Gate Branch & Certified Packaging Hub (Balanced 4-Column Grid) -->
-<section class="wrap scroll-reveal" style="padding-top:14px;padding-bottom:32px;">
-  <div style="border:1px solid #E2E8F0;border-radius:18px;padding:34px 28px;background:#F8FAFC;box-shadow:0 4px 20px rgba(0,0,0,0.03);">
+<!-- Local Kudlu Gate Branch & Professional Packaging Showcase -->
+<section class="wrap scroll-reveal" style="padding-top:16px;padding-bottom:28px;">
+  <div style="border:1.5px solid #E2E8F0;border-radius:18px;padding:34px 28px;background:#F8FAFC;box-shadow:0 4px 20px rgba(0,0,0,0.04);">
     <div style="text-align:center;max-width:760px;margin:0 auto 28px;">
-      <span class="eyebrow" style="color:#E31837;font-weight:700;letter-spacing:0.1em;">PHYSICAL HUB &amp; COUNTER</span>
-      <h2 style="font-size:clamp(22px,2.6vw,30px);margin:6px 0 10px;color:#0C2340;">Visit Our Kudlu Gate Counter &amp; Packing Station</h2>
+      <span class="eyebrow" style="color:#E31837;font-weight:700;letter-spacing:0.1em;">NEIGHBORHOOD COURIER HUB</span>
+      <h3 style="font-size:clamp(22px,2.6vw,30px);margin:6px 0 10px;">Visit Our Kudlu Gate Counter &amp; Packing Station</h3>
       <p style="font-size:14.5px;margin:0;color:#475569;">
-        Located at <strong>Shop No. 3, 1st Floor, BREN PALMS, Kudlu Main Road</strong> (Above MedPlus, Opposite TVS Godown). Walk-in counter open Monday to Saturday, 9:30 AM to 8:30 PM.
+        Located on Kudlu Main Road directly inside <strong>BREN PALMS (1st Floor, Shop No. 3, above MedPlus)</strong>. Drop off parcels directly or relax while our staff professionally pack your shipments.
       </p>
     </div>
 
-    <div class="facility-grid-4" style="margin-bottom:28px;">
-      <div class="facility-card-item">
-        <div style="font-size:26px;margin-bottom:10px;">📦</div>
-        <h4 style="margin:0 0 6px;font-size:15px;color:#0F172A;">Heavy-Duty Packaging</h4>
-        <p style="font-size:12.5px;line-height:1.5;color:#64748B;margin:0;">Multi-layer bubble wrap, shrink film, edge cushioning, and 3-ply/5-ply corrugated cartons for laptops, monitors &amp; electronics.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:18px;margin-bottom:28px;">
+      <div class="card" style="padding:20px;background:#fff;border-radius:14px;border:1px solid #E2E8F0;">
+        <div style="font-size:28px;margin-bottom:10px;">📦</div>
+        <h4 style="margin:0 0 8px;font-size:16px;">Heavy-Duty Packaging Counter</h4>
+        <p style="font-size:13px;line-height:1.55;color:#64748B;margin:0;">Multi-layer bubble wrap, moisture-proof shrink film, corner cushioning, and heavy corrugated cartons for laptops, monitors, documents &amp; fragile items.</p>
       </div>
 
-      <div class="facility-card-item">
-        <div style="font-size:26px;margin-bottom:10px;">⚖️</div>
-        <h4 style="margin:0 0 6px;font-size:15px;color:#0F172A;">Certified Digital Weighing</h4>
-        <p style="font-size:12.5px;line-height:1.5;color:#64748B;margin:0;">100% transparent counter scales &amp; volumetric measurements. Official DTDC system computer billing generated instantly.</p>
+      <div class="card" style="padding:20px;background:#fff;border-radius:14px;border:1px solid #E2E8F0;">
+        <div style="font-size:28px;margin-bottom:10px;">⚖️</div>
+        <h4 style="margin:0 0 8px;font-size:16px;">Certified Digital Weighing</h4>
+        <p style="font-size:13px;line-height:1.55;color:#64748B;margin:0;">100% transparent counter weighing scales and volumetric checks. Official DTDC computer billing receipt generated instantly on the spot.</p>
       </div>
 
-      <div class="facility-card-item">
-        <div style="font-size:26px;margin-bottom:10px;">🚐</div>
-        <h4 style="margin:0 0 6px;font-size:15px;color:#0F172A;">Daily 8:00 PM Van Dispatch</h4>
-        <p style="font-size:12.5px;line-height:1.5;color:#64748B;margin:0;">Packages booked before 8:00 PM depart daily on our dedicated van directly to the Kempegowda Airport cargo hub for next-morning delivery.</p>
+      <div class="card" style="padding:20px;background:#fff;border-radius:14px;border:1px solid #E2E8F0;">
+        <div style="font-size:28px;margin-bottom:10px;">🚐</div>
+        <h4 style="margin:0 0 8px;font-size:16px;">Daily 8:00 PM Express Van Dispatch</h4>
+        <p style="font-size:13px;line-height:1.55;color:#64748B;margin:0;">Every parcel booked before 8:00 PM departs on our daily dedicated courier van to the main Bengaluru airport air transshipment cargo hub.</p>
       </div>
 
-      <div class="facility-card-item">
-        <div style="font-size:26px;margin-bottom:10px;">🛵</div>
-        <h4 style="margin:0 0 6px;font-size:15px;color:#0F172A;">Fast Doorstep Pickup</h4>
-        <p style="font-size:12.5px;line-height:1.5;color:#64748B;margin:0;">Prompt rider collection from your PG, flat, office, or shop across Kudlu Gate, Singasandra, HSR Sec 2, Haralur &amp; E-City.</p>
+      <div class="card" style="padding:20px;background:#fff;border-radius:14px;border:1px solid #E2E8F0;">
+        <div style="font-size:28px;margin-bottom:10px;">🛵</div>
+        <h4 style="margin:0 0 8px;font-size:16px;">Fast Doorstep Rider Pickup</h4>
+        <p style="font-size:13px;line-height:1.55;color:#64748B;margin:0;">Can't step out? Our rider visits your apartment, flat, PG, or office across Kudlu Gate and nearby localities to collect your parcel.</p>
       </div>
     </div>
 
     <div style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;">
-      <a href="https://maps.app.goo.gl/Bp4kTUK2omVuxT347?g_st=awb" target="_blank" rel="noopener noreferrer" class="btn" style="background:#0C2340;color:#fff;padding:11px 22px;border-radius:8px;font-size:13.5px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
+      <a href="https://maps.app.goo.gl/Bp4kTUK2omVuxT347?g_st=awb" target="_blank" rel="noopener noreferrer" class="btn" style="background:#0C2340;color:#fff;padding:11px 22px;border-radius:8px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
         <span>📍</span> Directions on Google Maps
       </a>
-      <a href="https://wa.me/916366118850?text=Hello%20DK%20Enterprise%20Kudlu%2C%20I%20want%20to%20visit%20the%20counter%20or%20book%20a%20parcel." target="_blank" rel="noopener noreferrer" class="btn" style="background:#25D366;color:#fff;padding:11px 22px;border-radius:8px;font-size:13.5px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
+      <a href="https://wa.me/916366118850?text=Hello%20DK%20Enterprise%20Kudlu%2C%20I%20want%20to%20visit%20the%20counter%20or%20book%20a%20parcel." target="_blank" rel="noopener noreferrer" class="btn" style="background:#25D366;color:#fff;padding:11px 22px;border-radius:8px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
         <span>💬</span> WhatsApp Counter Desk
       </a>
-      <a href="tel:+916366118850" class="btn outline" style="padding:11px 22px;border-radius:8px;font-size:13.5px;text-decoration:none;">
+      <a href="tel:+916366118850" class="btn outline" style="padding:11px 22px;border-radius:8px;font-size:14px;text-decoration:none;">
         📞 +91 63661 18850
       </a>
     </div>
   </div>
 </section>
 
-<!-- Bengaluru Tech Corridors & Local Coverage (3 Categorized Columns) -->
-<section class="wrap scroll-reveal" style="padding-top:10px;padding-bottom:32px;">
-  <div class="section-head" style="text-align:center;max-width:760px;margin:0 auto 26px;">
-    <span class="eyebrow" style="color:#0284C7;font-weight:700;letter-spacing:0.1em;">LOCAL SERVICE FOOTPRINT</span>
-    <h2 style="font-size:clamp(22px,2.6vw,30px);margin:6px 0 8px;color:#0C2340;">Serving South Bengaluru's Tech Corridors</h2>
-    <p style="font-size:14.5px;margin:0;color:#64748B;">Same-day doorstep collection and scheduled corporate linehauls across major tech parks and residential clusters:</p>
-  </div>
-
-  <div class="coverage-grid-3">
-    <!-- Col 1: Tech Parks -->
-    <div class="coverage-col-card">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-        <span style="font-size:22px;">🏢</span>
-        <h4 style="margin:0;font-size:16px;color:#0C2340;">IT Parks &amp; Corporate Hubs</h4>
-      </div>
-      <p style="font-size:12.5px;color:#64748B;margin:0;line-height:1.5;">Daily business pickups, tender dispatches &amp; corporate contract accounts:</p>
-      <div class="coverage-pill-list">
-        <span class="coverage-pill">Novel Tech Park</span>
-        <span class="coverage-pill">Ozone Manay Tech Park</span>
-        <span class="coverage-pill">AMR Tech Park</span>
-        <span class="coverage-pill">Electronic City Phase 1 &amp; 2</span>
-        <span class="coverage-pill">Infosys &amp; Wipro Campuses</span>
-        <span class="coverage-pill">Velankani Tech Park</span>
-        <span class="coverage-pill">Hosur Road Tech Belt</span>
-      </div>
+<!-- Local Community Coverage & Tech Park Guide -->
+<section class="wrap scroll-reveal" style="padding-top:10px;padding-bottom:28px;">
+  <div style="border:1.5px solid #E2E8F0;border-radius:18px;padding:30px 24px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,0.03);">
+    <div style="text-align:center;max-width:760px;margin:0 auto 20px;">
+      <span class="eyebrow" style="color:#0284C7;font-weight:700;letter-spacing:0.1em;">DOORSTEP SERVICE REACH</span>
+      <h3 style="font-size:clamp(20px,2.4vw,26px);margin:6px 0 8px;">Dedicated Coverage for Kudlu Gate, E-City &amp; HSR</h3>
+      <p style="font-size:14px;margin:0;color:#64748B;">Our riders provide fast doorstep parcel pickup and delivery across these prime residential communities &amp; tech parks:</p>
     </div>
 
-    <!-- Col 2: Residential Communities -->
-    <div class="coverage-col-card">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-        <span style="font-size:22px;">🏡</span>
-        <h4 style="margin:0;font-size:16px;color:#0C2340;">Apartments &amp; Communities</h4>
-      </div>
-      <p style="font-size:12.5px;color:#64748B;margin:0;line-height:1.5;">Doorstep collection right from your flat, PG room, or gated villa:</p>
-      <div class="coverage-pill-list">
-        <span class="coverage-pill">Bren Palms Apartments</span>
-        <span class="coverage-pill">Bren Woods</span>
-        <span class="coverage-pill">Salarpuria Sattva Cadenza</span>
-        <span class="coverage-pill">Suncity Gloria</span>
-        <span class="coverage-pill">Concorde Silicon Valley</span>
-        <span class="coverage-pill">SJR Watermark</span>
-        <span class="coverage-pill">Greenage Apartments</span>
-      </div>
-    </div>
-
-    <!-- Col 3: Localities & Service Standards -->
-    <div class="coverage-col-card">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-        <span style="font-size:22px;">📍</span>
-        <h4 style="margin:0;font-size:16px;color:#0C2340;">Localities &amp; Pincodes</h4>
-      </div>
-      <p style="font-size:12.5px;color:#64748B;margin:0;line-height:1.5;">Direct courier counter and swift doorstep pickup coverage:</p>
-      <div class="coverage-pill-list">
-        <span class="coverage-pill">Kudlu Gate (560068)</span>
-        <span class="coverage-pill">Kudlu Main Road</span>
-        <span class="coverage-pill">AECS Layout</span>
-        <span class="coverage-pill">Singasandra (560068)</span>
-        <span class="coverage-pill">HSR Layout Sector 2</span>
-        <span class="coverage-pill">Haralur Road</span>
-        <span class="coverage-pill">Electronic City (560100)</span>
-      </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+      <span style="background:#F1F5F9;color:#0F172A;font-weight:600;padding:7px 16px;border-radius:24px;font-size:13px;border:1px solid #E2E8F0;">🏢 Novel Tech Park</span>
+      <span style="background:#F1F5F9;color:#0F172A;font-weight:600;padding:7px 16px;border-radius:24px;font-size:13px;border:1px solid #E2E8F0;">🏢 Ozone Manay Technology Park</span>
+      <span style="background:#F1F5F9;color:#0F172A;font-weight:600;padding:7px 16px;border-radius:24px;font-size:13px;border:1px solid #E2E8F0;">🏢 AMR Tech Park</span>
+      <span style="background:#F1F5F9;color:#0F172A;font-weight:600;padding:7px 16px;border-radius:24px;font-size:13px;border:1px solid #E2E8F0;">🏢 Electronic City Phase 1 &amp; 2</span>
+      <span style="background:#F1F5F9;color:#0F172A;font-weight:600;padding:7px 16px;border-radius:24px;font-size:13px;border:1px solid #E2E8F0;">🏡 Bren Palms Apartments</span>
+      <span style="background:#F1F5F9;color:#0F172A;font-weight:600;padding:7px 16px;border-radius:24px;font-size:13px;border:1px solid #E2E8F0;">🏡 Bren Woods</span>
+      <span style="background:#F1F5F9;color:#0F172A;font-weight:600;padding:7px 16px;border-radius:24px;font-size:13px;border:1px solid #E2E8F0;">🏡 Salarpuria Sattva Cadenza</span>
+      <span style="background:#F1F5F9;color:#0F172A;font-weight:600;padding:7px 16px;border-radius:24px;font-size:13px;border:1px solid #E2E8F0;">🏡 Suncity Gloria</span>
+      <span style="background:#F1F5F9;color:#0F172A;font-weight:600;padding:7px 16px;border-radius:24px;font-size:13px;border:1px solid #E2E8F0;">🏡 Concorde Silicon Valley</span>
+      <span style="background:#F1F5F9;color:#0F172A;font-weight:600;padding:7px 16px;border-radius:24px;font-size:13px;border:1px solid #E2E8F0;">📍 Kudlu Main Road &amp; AECS Layout</span>
+      <span style="background:#F1F5F9;color:#0F172A;font-weight:600;padding:7px 16px;border-radius:24px;font-size:13px;border:1px solid #E2E8F0;">📍 Singasandra &amp; Hosur Road</span>
+      <span style="background:#F1F5F9;color:#0F172A;font-weight:600;padding:7px 16px;border-radius:24px;font-size:13px;border:1px solid #E2E8F0;">📍 HSR Layout Sector 2 &amp; Haralur</span>
     </div>
   </div>
 </section>
 
-<!-- Verified Google 5-Star Reviews Showcase (Corporate Grade Cards) -->
-<section class="wrap scroll-reveal" style="padding-top:10px;padding-bottom:34px;">
-  <div class="section-head" style="text-align:center;max-width:760px;margin:0 auto 26px;">
-    <span class="eyebrow" style="color:#F59E0B;font-weight:700;letter-spacing:0.1em;">TESTIMONIALS &amp; TRUST</span>
-    <h2 style="font-size:clamp(22px,2.6vw,30px);margin:6px 0 8px;color:#0C2340;">Verified Client Feedback &amp; Ratings</h2>
-    <p style="font-size:14.5px;margin:0;color:#64748B;">4.9 / 5.0 Star Rating across 250+ reviews on Google Maps.</p>
+<!-- Verified Google 5-Star Reviews Showcase -->
+<section class="wrap scroll-reveal" style="padding-top:10px;padding-bottom:30px;">
+  <div class="section-head" style="text-align:center;max-width:760px;margin:0 auto 24px;">
+    <span class="eyebrow" style="color:#F59E0B;font-weight:700;letter-spacing:0.1em;">CUSTOMER SATISFACTION</span>
+    <h3 style="font-size:clamp(22px,2.6vw,30px);margin:6px 0 8px;">Top-Rated Courier Counter in Kudlu</h3>
+    <p style="font-size:14.5px;margin:0;color:#64748B;">Read what residents and business owners say about our customer care and delivery speed.</p>
   </div>
 
-  <div class="reviews-grid-3" style="margin-bottom:24px;">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:18px;margin-bottom:22px;">
     <!-- Review 1 -->
-    <div class="review-corp-card">
+    <div class="card" style="padding:22px;border-radius:14px;border:1px solid #E2E8F0;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,0.03);display:flex;flex-direction:column;justify-content:space-between;">
       <div>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-          <div style="color:#F59E0B;font-size:16px;letter-spacing:2px;">★★★★★</div>
-          <span style="font-size:11px;font-weight:700;color:#16A34A;background:#DCFCE7;padding:3px 8px;border-radius:12px;">Google Verified</span>
-        </div>
-        <p style="font-size:13.5px;line-height:1.6;color:#334155;margin:0 0 18px;">
-          “Super fast doorstep pickup from our flat in Bren Palms. The team packed my laptop and monitors with triple-layer bubble wrap and reinforced corner guards. Reached Delhi in pristine condition within 48 hours.”
+        <div style="color:#F59E0B;font-size:16px;margin-bottom:10px;">★★★★★</div>
+        <p style="font-size:13.5px;line-height:1.6;color:#334155;margin:0 0 16px;">
+          “Super fast doorstep pickup from my flat in Bren Palms. The staff packed my laptop and clothes securely with multi-layer bubble wrap. Reached Delhi within 2 days with real-time tracking updates.”
         </p>
       </div>
-      <div style="display:flex;align-items:center;gap:12px;border-top:1px solid #F1F5F9;padding-top:14px;">
-        <div style="width:38px;height:38px;border-radius:50%;background:#0C2340;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">AK</div>
+      <div style="display:flex;align-items:center;gap:10px;border-top:1px solid #F1F5F9;padding-top:12px;">
+        <div style="width:36px;height:36px;border-radius:50%;background:#0C2340;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">AK</div>
         <div>
           <div style="font-size:13.5px;font-weight:700;color:#0F172A;">Anand Kumar</div>
-          <div style="font-size:11.5px;color:#64748B;">Bren Palms Resident · Verified Client</div>
+          <div style="font-size:11.5px;color:#64748B;">Bren Palms Resident · Verified Customer</div>
         </div>
       </div>
     </div>
 
     <!-- Review 2 -->
-    <div class="review-corp-card">
+    <div class="card" style="padding:22px;border-radius:14px;border:1px solid #E2E8F0;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,0.03);display:flex;flex-direction:column;justify-content:space-between;">
       <div>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-          <div style="color:#F59E0B;font-size:16px;letter-spacing:2px;">★★★★★</div>
-          <span style="font-size:11px;font-weight:700;color:#16A34A;background:#DCFCE7;padding:3px 8px;border-radius:12px;">Google Verified</span>
-        </div>
-        <p style="font-size:13.5px;line-height:1.6;color:#334155;margin:0 0 18px;">
-          “Very courteous counter staff at Bren Palms 1st floor. Sent urgent tender documents to Mumbai. They were dispatched on the 8:00 PM evening linehaul and delivered by next afternoon. Highly professional service!”
+        <div style="color:#F59E0B;font-size:16px;margin-bottom:10px;">★★★★★</div>
+        <p style="font-size:13.5px;line-height:1.6;color:#334155;margin:0 0 16px;">
+          “Very courteous counter staff at Bren Palms 1st floor. Sent urgent documents to Mumbai and they departed on the 8 PM evening dispatch the same night. Delivered by 1 PM next day. Highly recommended!”
         </p>
       </div>
-      <div style="display:flex;align-items:center;gap:12px;border-top:1px solid #F1F5F9;padding-top:14px;">
-        <div style="width:38px;height:38px;border-radius:50%;background:#E31837;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">PR</div>
+      <div style="display:flex;align-items:center;gap:10px;border-top:1px solid #F1F5F9;padding-top:12px;">
+        <div style="width:36px;height:36px;border-radius:50%;background:#E31837;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">PR</div>
         <div>
           <div style="font-size:13.5px;font-weight:700;color:#0F172A;">Priya Raman</div>
-          <div style="font-size:11.5px;color:#64748B;">IT Consultant, Electronic City · Verified Client</div>
+          <div style="font-size:11.5px;color:#64748B;">Electronic City Phase 1 · Verified Customer</div>
         </div>
       </div>
     </div>
 
     <!-- Review 3 -->
-    <div class="review-corp-card">
+    <div class="card" style="padding:22px;border-radius:14px;border:1px solid #E2E8F0;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,0.03);display:flex;flex-direction:column;justify-content:space-between;">
       <div>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-          <div style="color:#F59E0B;font-size:16px;letter-spacing:2px;">★★★★★</div>
-          <span style="font-size:11px;font-weight:700;color:#16A34A;background:#DCFCE7;padding:3px 8px;border-radius:12px;">Google Verified</span>
-        </div>
-        <p style="font-size:13.5px;line-height:1.6;color:#334155;margin:0 0 18px;">
-          “We partnered with DK Enterprise for our e-commerce business dispatches. The consolidated monthly GST billing and daily 8 PM van pickup made our fulfillment seamless. Excellent B2B partner in Kudlu Gate.”
+        <div style="color:#F59E0B;font-size:16px;margin-bottom:10px;">★★★★★</div>
+        <p style="font-size:13.5px;line-height:1.6;color:#334155;margin:0 0 16px;">
+          “We use DK Enterprise for our e-commerce business dispatches every evening. The monthly GST invoicing and scheduled 8 PM van pickup make daily dispatch effortless. Very cooperative management.”
         </p>
       </div>
-      <div style="display:flex;align-items:center;gap:12px;border-top:1px solid #F1F5F9;padding-top:14px;">
-        <div style="width:38px;height:38px;border-radius:50%;background:#2563EB;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">VS</div>
+      <div style="display:flex;align-items:center;gap:10px;border-top:1px solid #F1F5F9;padding-top:12px;">
+        <div style="width:36px;height:36px;border-radius:50%;background:#2563EB;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">VS</div>
         <div>
           <div style="font-size:13.5px;font-weight:700;color:#0F172A;">Vikas Sharma</div>
-          <div style="font-size:11.5px;color:#64748B;">E-Commerce Founder · Kudlu Gate</div>
+          <div style="font-size:11.5px;color:#64748B;">E-Commerce Merchant · Kudlu Gate</div>
         </div>
       </div>
     </div>
   </div>
 
   <div style="text-align:center;">
-    <a href="/reviews.html" class="btn outline small" style="padding:10px 22px;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;border-radius:8px;">
-      <span>⭐</span> Read All 250+ Google Reviews &amp; Rate Us &rarr;
+    <a href="/reviews.html" class="btn outline small" style="padding:10px 20px;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;">
+      <span>⭐</span> Read All Reviews &amp; Submit Feedback &rarr;
     </a>
   </div>
 </section>
 
-<!-- Executive Action Callout (Replacing old essay quote) -->
-<div class="corp-action-banner">
-  <div class="corp-action-wrap">
-    <span style="display:inline-block;font-size:11.5px;text-transform:uppercase;letter-spacing:0.12em;color:#94A3B8;font-weight:700;margin-bottom:10px;">
-      PARTNER WITH KUDLU GATE'S PREMIER LOGISTICS FRANCHISE
-    </span>
-    <h2 style="font-size:clamp(22px,2.8vw,34px);font-weight:700;color:#ffffff;line-height:1.3;margin:0 0 12px;">
-      Ready to Streamline Your Personal or Corporate Shipping?
-    </h2>
-    <p style="font-size:15px;color:#CBD5E1;max-width:680px;margin:0 auto;line-height:1.6;">
-      Whether you need regular corporate van pickups, specialized international medicine courier, or express personal parcel delivery, our team is at your service.
-    </p>
+<section class="info-band scroll-reveal">
+  <div class="wrap">
+    <div class="info-grid">
+      <div>
+        <span class="eyebrow">Get in touch</span>
+        <div class="contact-list">
+          <a href="tel:+916366118850" class="contact-item-card">
+            <span class="contact-icon-box phone-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </span>
+            <span class="contact-text-group">
+              <span class="contact-label">Phone Support</span>
+              <span class="contact-val">+91 63661 18850</span>
+            </span>
+          </a>
 
-    <div class="corp-action-btns">
-      <a href="/b2b.html" class="btn" style="background:#E31837;color:#ffffff;font-weight:700;padding:12px 24px;border-radius:8px;text-decoration:none;font-size:14px;box-shadow:0 4px 16px rgba(227,24,55,0.4);">
-        🏢 Open B2B Corporate Account
-      </a>
-      <a href="https://wa.me/916366118850?text=Hello%20DK%20Enterprise%20Kudlu%2C%20I%20want%20to%20schedule%20a%20doorstep%20courier%20pickup." target="_blank" rel="noopener noreferrer" class="btn" style="background:#25D366;color:#ffffff;font-weight:700;padding:12px 24px;border-radius:8px;text-decoration:none;font-size:14px;">
-        💬 WhatsApp Instant Dispatch
-      </a>
-      <a href="tel:+916366118850" class="btn outline" style="border-color:rgba(255,255,255,0.4);color:#ffffff;padding:12px 22px;border-radius:8px;font-size:14px;text-decoration:none;">
-        📞 Call +91 63661 18850
-      </a>
+          <a href="mailto:vishwa2o2ok@gmail.com" class="contact-item-card">
+            <span class="contact-icon-box mail-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </span>
+            <span class="contact-text-group">
+              <span class="contact-label">Email Support</span>
+              <span class="contact-val">vishwa2o2ok@gmail.com</span>
+            </span>
+          </a>
+
+          <div class="contact-item-card">
+            <span class="contact-icon-box clock-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </span>
+            <span class="contact-text-group">
+              <span class="contact-label">Store Hours</span>
+              <span class="contact-val">Mon–Sat: 9:30 AM – 8:30 PM</span>
+            </span>
+          </div>
+
+          <a href="https://maps.app.goo.gl/Bp4kTUK2omVuxT347?g_st=awb" target="_blank" rel="noopener noreferrer" class="contact-item-card">
+            <span class="contact-icon-box pin-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </span>
+            <span class="contact-text-group">
+              <span class="contact-label">Branch Address</span>
+              <span class="contact-val">Kudlu Main Rd, Kudlu Gate, Bengaluru 560068</span>
+            </span>
+          </a>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Find us</span>
+        <h3 style="margin-bottom:18px;">Our Location</h3>
+        <div class="map-embed">
+          <iframe src="https://www.google.com/maps?q=Shop+no+3.+1st+floor,+Courier+Service+(DK+Enterprises),+BREN+PALMS,+No.+47/2A2,+Kudlu+Main+Rd,+Bengaluru,+Karnataka+560068&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="DK Enterprise Kudlu New Franchise location map"></iframe>
+        </div>
+        <div style="margin-top:10px;">
+          <a href="https://maps.app.goo.gl/Bp4kTUK2omVuxT347?g_st=awb" target="_blank" rel="noopener noreferrer" class="btn outline small" style="display:inline-flex;align-items:center;gap:6px;">📍 Open in Google Maps →</a>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Why choose us</span>
+        <h3 style="margin-bottom:18px;">Why Choose Us?</h3>
+        <ul class="why-list">
+          <li><span class="ic">✔</span> Trusted Courier &amp; Cargo Partner</li>
+          <li><span class="ic">✔</span> Quick &amp; Safe Delivery</li>
+          <li><span class="ic">✔</span> Real-Time Tracking</li>
+          <li><span class="ic">✔</span> Affordable Pricing</li>
+        </ul>
+        <span class="eyebrow">Follow us</span>
+        <div class="social-row">
+          <a href="https://wa.me/916366118850" target="_blank" rel="noopener noreferrer" class="social-whatsapp" title="WhatsApp" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.705 1.754zm6.097-4.148l.437.259c1.554.921 3.33 1.409 5.145 1.41 5.46 0 9.902-4.442 9.904-9.9 0-2.645-1.03-5.132-2.903-7.006-1.874-1.874-4.362-2.903-7.007-2.903-5.462 0-9.903 4.442-9.905 9.9-.001 1.887.521 3.727 1.51 5.323l.285.457-1.002 3.662 3.746-.982z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/share/1HYmAjvEc6/" target="_blank" rel="noopener noreferrer" class="social-facebook" title="Facebook (Dk Courier)" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/dk_enterpriseskudlu?rpxt=MTV6YzZldmdqMHUxcQ==&amp;utm_source=ig_contact_invite" target="_blank" rel="noopener noreferrer" class="social-instagram" title="Instagram (@dk_enterpriseskudlu)" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
+</section>
+
+<div class="customer-thought-band">
+  <div class="wrap" style="text-align:center;max-width:860px;margin:0 auto;padding:12px 24px;">
+    <span style="display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:0.14em;color:#ffffff;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);padding:5px 16px;border-radius:20px;margin-bottom:14px;font-weight:600;">Thought for Our Valued Customers</span>
+    <blockquote style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(18px,2.4vw,23px);font-weight:600;color:#ffffff;line-height:1.6;letter-spacing:-0.01em;">
+      “Behind every package is a customer’s trust, urgency, and expectation. We treat each shipment as our own responsibility — ensuring it reaches safely, swiftly, and with absolute care to your doorstep.”
+    </blockquote>
+    <p style="margin:14px 0 0;font-family:'Inter',sans-serif;font-size:13.5px;color:#C6CCDA;letter-spacing:0.04em;">
+      — DK Enterprise Kudlu New Franchise · Dedicated to Customer Excellence
+    </p>
+  </div>
 </div>
+
 <div id="site-footer">
   <footer>
     <div class="wrap">
@@ -703,8 +686,8 @@
   </footer>
 </div>
 
-<script src="/js/api.js?v=73"></script>
-<script src="/js/chrome.js?v=73"></script>
+<script src="/js/api.js?v=74"></script>
+<script src="/js/chrome.js?v=74"></script>
 
 <script>
 /* ── Hero Canvas Background Animation ── */
