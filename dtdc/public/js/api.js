@@ -72,11 +72,25 @@ const Session = {
 };
 
 // ---------- Nav mobile toggle + active link + auth-aware CTA ----------
-document.addEventListener('DOMContentLoaded', () => {
+window.initNavChrome = function () {
   const toggle = document.querySelector('.nav-toggle');
   const links = document.querySelector('.nav-links');
-  if (toggle && links) {
-    toggle.addEventListener('click', () => links.classList.toggle('open'));
+  if (toggle && links && !toggle._boundNavToggle) {
+    toggle._boundNavToggle = true;
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      links.classList.toggle('open');
+    });
+  }
+
+  if (!document._boundNavOutsideClick) {
+    document._boundNavOutsideClick = true;
+    document.addEventListener('click', (e) => {
+      const openNav = document.querySelector('.nav-links.open');
+      if (openNav && !e.target.closest('.site-nav')) {
+        openNav.classList.remove('open');
+      }
+    });
   }
 
   const path = window.location.pathname;
@@ -103,14 +117,20 @@ document.addEventListener('DOMContentLoaded', () => {
   if (authSlot) {
     const user = Session.getUser();
     if (user && user.role === 'customer') {
-      authSlot.innerHTML = `<a href="/dashboard.html">My Account</a><a href="#" data-logout class="cta">Log Out</a>`;
-    } else if (user) {
-      authSlot.innerHTML = `<a href="#" data-logout class="cta">Log Out</a>`;
+      authSlot.innerHTML = `<a href="/dashboard.html" class="nav-auth-pill">My Account</a><a href="#" data-logout class="nav-auth-ghost">Sign Out</a>`;
+    } else if (user && (user.role === 'staff' || user.role === 'admin')) {
+      authSlot.innerHTML = `<a href="/admin/dashboard.html" class="nav-auth-pill">Staff Portal</a><a href="#" data-logout class="nav-auth-ghost">Sign Out</a>`;
     } else {
-      authSlot.innerHTML = `<a href="/login.html">Log In</a><a href="/register.html" class="cta">Sign Up</a>`;
+      authSlot.innerHTML = `<a href="/login.html" class="nav-auth-ghost">Login</a>`;
     }
     const logoutLink = authSlot.querySelector('[data-logout]');
     if (logoutLink) logoutLink.addEventListener('click', (e) => { e.preventDefault(); Session.logout(); });
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof window.initNavChrome === 'function') {
+    window.initNavChrome();
   }
 });
 

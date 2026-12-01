@@ -447,7 +447,10 @@ function getShopStatus() {
 }
 
 // Injects the site nav and footer into #site-header / #site-footer placeholders.
+let isChromeRendered = false;
 function renderChrome() {
+  if (isChromeRendered) return;
+  isChromeRendered = true;
   const currentUser = typeof Session !== 'undefined' ? Session.getUser() : null;
   const shop = getShopStatus();
 
@@ -496,13 +499,14 @@ function renderChrome() {
         <div class="wrap">
           <a href="/" class="brand">
             <span class="brand-mark notranslate">DK</span>
-            <span class="brand-text">DK Enterprise Kudlu New Franchise<small>Courier &amp; Cargo · Bengaluru</small></span>
+            <span class="brand-text">DK Enterprise<small>DTDC Kudlu Gate · Bengaluru</small></span>
           </a>
           <button class="nav-toggle" aria-label="Menu">&#9776;</button>
           <div class="nav-links" data-nav-links>
             <a href="/">Home</a>
-            <a href="https://www.dtdc.com/track-your-shipment/" target="_blank" rel="noopener noreferrer">Track</a>
+            <a href="/b2b.html">B2B</a>
             <a href="/international.html">International</a>
+            <a href="https://www.dtdc.com/track-your-shipment/" target="_blank" rel="noopener noreferrer">Track</a>
             <a href="/reviews.html">Reviews</a>
             <a class="whatsapp-contact" href="https://wa.me/916366118850?text=${encodeURIComponent('Hello DK Enterprise Kudlu New Franchise, I need help with a courier.')}" target="_blank" rel="noopener noreferrer"><span class="whatsapp-dot" aria-hidden="true"></span>WhatsApp</a>
             
@@ -1035,7 +1039,9 @@ function renderChrome() {
     });
   }
   // re-run the active-link + auth-slot logic now that nav exists
-  document.dispatchEvent(new Event('DOMContentLoaded'));
+  if (typeof window.initNavChrome === 'function') {
+    window.initNavChrome();
+  }
 
   // Initialize dynamic scroll up/down animations & content reveals
   initScrollAnimations();
