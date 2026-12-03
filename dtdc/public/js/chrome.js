@@ -1132,19 +1132,22 @@ function initScrollAnimations() {
   // Initial trigger to configure visibility based on load position
   handleScroll();
 
-  // Scroll reveal observer for elements across the website
+  // Scroll reveal observer for slide-style entrances across the website
   initScrollReveal();
+  initSlidePresentationNav();
 }
 
 function initScrollReveal() {
-  const explicit = Array.from(document.querySelectorAll('.scroll-reveal, .scroll-reveal-scale'));
+  const revealClasses = ['scroll-reveal', 'scroll-reveal-left', 'scroll-reveal-right', 'scroll-reveal-scale'];
+  const explicit = Array.from(document.querySelectorAll('.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-scale'));
   const autoTargets = Array.from(document.querySelectorAll(
-    '.service-bullet-item, .b2b-feature-card, .relocation-card, .b2b-card, .contact-item-card, .why-list li, .trust-score-card, .review-card-modern, .info-grid > div, .map-embed'
+    '.metric-pill-card, .service-bullet-item, .solution-card, .facility-card, .review-corp-card, .b2b-feature-card, .relocation-card, .b2b-card, .contact-item-card, .why-list li, .trust-score-card, .review-card-modern, .info-grid > div, .map-embed'
   ));
 
   const allElements = Array.from(new Set([...explicit, ...autoTargets]));
   allElements.forEach((el) => {
-    if (!el.classList.contains('scroll-reveal') && !el.classList.contains('scroll-reveal-scale')) {
+    const hasReveal = revealClasses.some(cls => el.classList.contains(cls));
+    if (!hasReveal) {
       el.classList.add('scroll-reveal');
       const parent = el.parentElement;
       if (parent) {
@@ -1161,20 +1164,102 @@ function initScrollReveal() {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('in-view');
-        } else if (entry.boundingClientRect.top > window.innerHeight) {
-          // Re-trigger animation when scrolled back down
+        } else if (entry.boundingClientRect.top > window.innerHeight + 50) {
+          // Re-arm slide animation when well below viewport so scrolling down slides in again
           entry.target.classList.remove('in-view');
         }
       });
     }, {
-      rootMargin: '0px 0px -40px 0px',
-      threshold: 0.08
+      rootMargin: '0px 0px -30px 0px',
+      threshold: 0.06
     });
 
     allElements.forEach(el => observer.observe(el));
+
+    // Reveal elements already above or in initial viewport smoothly after first paint
+    requestAnimationFrame(() => {
+      const triggerY = window.innerHeight * 0.98;
+      allElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < triggerY) {
+          el.classList.add('in-view');
+        }
+      });
+    });
   } else {
     allElements.forEach(el => el.classList.add('in-view'));
   }
+}
+
+function initSlidePresentationNav() {
+  // 1. Sleek Top Scroll Progress Bar
+  let progressBar = document.getElementById('scroll-progress-bar');
+  if (!progressBar) {
+    progressBar = document.createElement('div');
+    progressBar.id = 'scroll-progress-bar';
+    progressBar.className = 'scroll-progress-bar';
+    document.body.appendChild(progressBar);
+  }
+
+  const slides = Array.from(document.querySelectorAll('[data-slide-title]'));
+  let dotButtons = [];
+
+  // 2. Desktop Right-Margin Slide Navigator Dots (only when slide sections exist)
+  if (slides.length > 1 && !document.getElementById('slide-dot-rail')) {
+    const rail = document.createElement('nav');
+    rail.id = 'slide-dot-rail';
+    rail.className = 'slide-dot-rail notranslate';
+    rail.setAttribute('aria-label', 'Page slides');
+
+    slides.forEach((sec, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'slide-dot-btn' + (idx === 0 ? ' active' : '');
+      const title = sec.getAttribute('data-slide-title') || ('Section ' + (idx + 1));
+      btn.setAttribute('data-label', title);
+      btn.setAttribute('aria-label', 'Jump to ' + title);
+      btn.addEventListener('click', () => {
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      rail.appendChild(btn);
+      dotButtons.push({ btn, sec });
+    });
+
+    document.body.appendChild(rail);
+  }
+
+  function updateSlideProgress() {
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+    const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+    progressBar.style.width = pct.toFixed(2) + '%';
+
+    if (dotButtons.length > 0) {
+      const midY = window.innerHeight * 0.42;
+      let activeIdx = 0;
+      dotButtons.forEach((item, idx) => {
+        const rect = item.sec.getBoundingClientRect();
+        if (rect.top <= midY) {
+          activeIdx = idx;
+        }
+      });
+      dotButtons.forEach((item, idx) => {
+        item.btn.classList.toggle('active', idx === activeIdx);
+      });
+    }
+  }
+
+  let rafPending = false;
+  window.addEventListener('scroll', () => {
+    if (!rafPending) {
+      rafPending = true;
+      window.requestAnimationFrame(() => {
+        updateSlideProgress();
+        rafPending = false;
+      });
+    }
+  }, { passive: true });
+  updateSlideProgress();
 }
 
 /* ============================================================

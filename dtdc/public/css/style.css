@@ -22,6 +22,7 @@ html {
   scroll-behavior: smooth;
   background: var(--ink);
   min-height: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -34,6 +35,7 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4 {
@@ -2209,11 +2211,16 @@ footer .fine {
   }
 }
 
-/* ---------- Modern Dynamic Scroll Reveal Animations ---------- */
+/* ---------- Modern Dynamic Scroll Slide Animations ---------- */
+.slide-section {
+  overflow-x: clip;
+  scroll-margin-top: 76px;
+}
+
 .scroll-reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(46px);
+  transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1), transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
@@ -2222,10 +2229,34 @@ footer .fine {
   transform: translateY(0);
 }
 
+.scroll-reveal-left {
+  opacity: 0;
+  transform: translateX(-48px);
+  transition: opacity 0.74s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-left.in-view {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scroll-reveal-right {
+  opacity: 0;
+  transform: translateX(48px);
+  transition: opacity 0.74s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-right.in-view {
+  opacity: 1;
+  transform: translateX(0);
+}
+
 .scroll-reveal-scale {
   opacity: 0;
-  transform: scale(0.95) translateY(24px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(0.93) translateY(32px);
+  transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1), transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
@@ -2234,18 +2265,120 @@ footer .fine {
   transform: scale(1) translateY(0);
 }
 
-.stagger-1 { transition-delay: 0.04s; }
-.stagger-2 { transition-delay: 0.08s; }
-.stagger-3 { transition-delay: 0.12s; }
-.stagger-4 { transition-delay: 0.16s; }
-.stagger-5 { transition-delay: 0.20s; }
-.stagger-6 { transition-delay: 0.24s; }
+.stagger-1 { transition-delay: 0.05s; }
+.stagger-2 { transition-delay: 0.11s; }
+.stagger-3 { transition-delay: 0.17s; }
+.stagger-4 { transition-delay: 0.23s; }
+.stagger-5 { transition-delay: 0.29s; }
+.stagger-6 { transition-delay: 0.35s; }
+
+/* Sleek Top Slide Progress Bar */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, #E31837 0%, #2563EB 100%);
+  z-index: 9999;
+  pointer-events: none;
+  transition: width 0.1s linear;
+}
+
+/* Desktop Floating Slide Navigator Dots (Right Margin, >= 1280px Only) */
+.slide-dot-rail {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 95;
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 10px 6px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 4px 16px rgba(12, 35, 64, 0.08);
+}
+
+@media (min-width: 1280px) {
+  .slide-dot-rail {
+    display: flex;
+  }
+}
+
+.slide-dot-btn {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: #CBD5E1;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.slide-dot-btn:hover {
+  background: #64748B;
+  transform: scale(1.25);
+}
+
+.slide-dot-btn.active {
+  background: #E31837;
+  transform: scale(1.35);
+  box-shadow: 0 0 0 4px rgba(227, 24, 55, 0.18);
+}
+
+.slide-dot-btn::before {
+  content: attr(data-label);
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  background: #0C2340;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 4px 9px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 10px rgba(12, 35, 64, 0.18);
+}
+
+.slide-dot-btn:hover::before,
+.slide-dot-btn.active:hover::before {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+[data-theme="dark"] .slide-dot-rail {
+  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(51, 65, 85, 0.9);
+}
+
+[data-theme="dark"] .slide-dot-btn {
+  background: #475569;
+}
+
+[data-theme="dark"] .slide-dot-btn.active {
+  background: #E31837;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .site-nav,
   .robot-ai-btn,
   .wa-float-btn,
   .scroll-reveal,
+  .scroll-reveal-left,
+  .scroll-reveal-right,
   .scroll-reveal-scale {
     transition: none !important;
     animation: none !important;

@@ -80,7 +80,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="/css/style.css?v=75">
+<link rel="stylesheet" href="/css/style.css?v=76">
 <script>
   (function() {
     var params = new URLSearchParams(window.location.search);
@@ -140,10 +140,10 @@
   </nav>
 </div>
 
-<section class="hero">
+<section class="hero slide-section" id="slide-overview" data-slide-title="Overview">
   <canvas id="hero-canvas" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div>
+    <div class="scroll-reveal-left">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
         <span class="eyebrow" style="color:#ffffff;margin-bottom:0;letter-spacing:0.08em;">Authorized DTDC Franchise · Kudlu Gate</span>
         <div class="hero-live-pill notranslate" id="hero-live-badge" style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.14);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.28);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;color:#fff;">
@@ -186,7 +186,7 @@
         </span>
       </div>
     </div>
-    <div class="waybill scroll-reveal" id="hero-track-widget" style="border-radius:14px;">
+    <div class="waybill scroll-reveal-right" id="hero-track-widget" style="border-radius:14px;">
       <span class="tid-label">Track Your Parcel</span>
       <p style="font-size:14px;color:var(--grey);margin:8px 0 14px;">Track your shipment live with your booking ID.</p>
       <a href="https://www.dtdc.com/track-your-shipment/" target="_blank" rel="noopener noreferrer" class="btn amber block" style="border-radius:8px;">Track Shipment Now &rarr;</a>
@@ -261,8 +261,8 @@
   </div>
 </section>
 
-<section class="wrap" style="padding-top:34px;padding-bottom:26px;">
-  <div class="section-head" style="text-align:center;max-width:680px;margin:0 auto 24px;">
+<section class="wrap slide-section" id="slide-services" data-slide-title="Services" style="padding-top:38px;padding-bottom:32px;">
+  <div class="section-head scroll-reveal" style="text-align:center;max-width:680px;margin:0 auto 24px;">
     <span class="eyebrow">What we offer</span>
     <h2>Our Core Logistics Services</h2>
   </div>
@@ -348,8 +348,8 @@
     </div>
 </section>
 
-<section class="wrap scroll-reveal" style="padding-top:10px;padding-bottom:32px;">
-  <div class="solutions-shell">
+<section class="wrap slide-section" id="slide-solutions" data-slide-title="Solutions" style="padding-top:16px;padding-bottom:36px;">
+  <div class="solutions-shell scroll-reveal-scale">
     <div style="text-align:center;max-width:700px;margin:0 auto 28px;">
       <span class="eyebrow" style="color:#E31837;font-weight:700;letter-spacing:0.1em;">SPECIALIZED LOGISTICS</span>
       <h3 style="font-size:clamp(22px,2.6vw,30px);margin:6px 0 8px;">Tailored Solutions for Businesses &amp; Relocators</h3>
@@ -423,8 +423,8 @@
 </section>
 
 <!-- Local Kudlu Gate Branch & Professional Packaging Showcase -->
-<section class="wrap scroll-reveal" style="padding-top:12px;padding-bottom:30px;">
-  <div style="border:1px solid #E2E8F0;border-radius:18px;padding:34px 28px;background:#F8FAFC;box-shadow:0 4px 20px rgba(12,35,64,0.03);">
+<section class="wrap slide-section" id="slide-hub" data-slide-title="Kudlu Hub" style="padding-top:16px;padding-bottom:36px;">
+  <div class="scroll-reveal" style="border:1px solid #E2E8F0;border-radius:18px;padding:34px 28px;background:#F8FAFC;box-shadow:0 4px 20px rgba(12,35,64,0.03);">
     <div style="text-align:center;max-width:760px;margin:0 auto 28px;">
       <span class="eyebrow" style="color:#E31837;font-weight:700;letter-spacing:0.1em;">NEIGHBORHOOD COURIER HUB</span>
       <h3 style="font-size:clamp(22px,2.6vw,30px);margin:6px 0 10px;">Visit Our Kudlu Gate Counter &amp; Packing Station</h3>
@@ -474,8 +474,8 @@
 </section>
 
 <!-- Local Community Coverage & Tech Park Guide -->
-<section class="wrap scroll-reveal" style="padding-top:10px;padding-bottom:28px;">
-  <div style="border:1px solid #E2E8F0;border-radius:18px;padding:30px 24px;background:#fff;box-shadow:0 4px 16px rgba(12,35,64,0.03);">
+<section class="wrap slide-section" id="slide-coverage" data-slide-title="Coverage" style="padding-top:14px;padding-bottom:34px;">
+  <div class="scroll-reveal-left" style="border:1px solid #E2E8F0;border-radius:18px;padding:30px 24px;background:#fff;box-shadow:0 4px 16px rgba(12,35,64,0.03);">
     <div style="text-align:center;max-width:760px;margin:0 auto 20px;">
       <span class="eyebrow" style="color:#0284C7;font-weight:700;letter-spacing:0.1em;">DOORSTEP SERVICE REACH</span>
       <h3 style="font-size:clamp(20px,2.4vw,26px);margin:6px 0 8px;">Dedicated Coverage for Kudlu Gate, E-City &amp; HSR</h3>
@@ -500,8 +500,8 @@
 </section>
 
 <!-- Verified Google 5-Star Reviews Showcase -->
-<section class="wrap scroll-reveal" style="padding-top:10px;padding-bottom:34px;">
-  <div class="section-head" style="text-align:center;max-width:760px;margin:0 auto 24px;">
+<section class="wrap slide-section" id="slide-reviews" data-slide-title="Reviews" style="padding-top:14px;padding-bottom:38px;">
+  <div class="section-head scroll-reveal" style="text-align:center;max-width:760px;margin:0 auto 24px;">
     <span class="eyebrow" style="color:#F59E0B;font-weight:700;letter-spacing:0.1em;">CUSTOMER SATISFACTION</span>
     <h3 style="font-size:clamp(22px,2.6vw,30px);margin:6px 0 8px;">Top-Rated Courier Counter in Kudlu</h3>
     <p style="font-size:14.5px;margin:0;color:#64748B;">Read what residents and business owners say about our customer care and delivery speed.</p>
@@ -576,7 +576,7 @@
   </div>
 </section>
 
-<section class="info-band scroll-reveal">
+<section class="info-band slide-section" id="slide-contact" data-slide-title="Contact">
   <div class="wrap">
     <div class="info-grid">
       <div>
@@ -670,8 +670,8 @@
   </div>
 </section>
 
-<div class="customer-thought-band">
-  <div class="wrap" style="text-align:center;max-width:860px;margin:0 auto;padding:12px 24px;">
+<div class="customer-thought-band slide-section">
+  <div class="wrap scroll-reveal-scale" style="text-align:center;max-width:860px;margin:0 auto;padding:12px 24px;">
     <span style="display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:0.14em;color:#ffffff;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);padding:5px 16px;border-radius:20px;margin-bottom:14px;font-weight:600;">Thought for Our Valued Customers</span>
     <blockquote style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(18px,2.4vw,23px);font-weight:600;color:#ffffff;line-height:1.6;letter-spacing:-0.01em;">
       “Behind every package is a customer’s trust, urgency, and expectation. We treat each shipment as our own responsibility — ensuring it reaches safely, swiftly, and with absolute care to your doorstep.”
@@ -722,8 +722,8 @@
   </footer>
 </div>
 
-<script src="/js/api.js?v=75"></script>
-<script src="/js/chrome.js?v=75"></script>
+<script src="/js/api.js?v=76"></script>
+<script src="/js/chrome.js?v=76"></script>
 
 <script>
 /* ── Hero Canvas Background Animation ── */
