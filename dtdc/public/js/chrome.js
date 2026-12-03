@@ -505,10 +505,11 @@ function renderChrome() {
           <div class="nav-links" data-nav-links>
             <a href="/">Home</a>
             <a href="/b2b.html">B2B</a>
+            <a href="/relocation.html">Relocation</a>
             <a href="/international.html">International</a>
             <a href="https://www.dtdc.com/track-your-shipment/" target="_blank" rel="noopener noreferrer">Track</a>
             <a href="/reviews.html">Reviews</a>
-            <a class="whatsapp-contact" href="https://wa.me/916366118850?text=${encodeURIComponent('Hello DK Enterprise Kudlu New Franchise, I need help with a courier.')}" target="_blank" rel="noopener noreferrer"><span class="whatsapp-dot" aria-hidden="true"></span>WhatsApp</a>
+            <a href="/contact.html">Contact</a>
             
             <div class="lang-switcher notranslate" id="lang-switcher" title="Language / ಭಾಷೆ / भाषा">
               <button type="button" class="lang-btn active" data-lang="en">EN</button>
@@ -594,6 +595,7 @@ function renderChrome() {
             <div>
               <h4>Support</h4>
               <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+                <a href="/contact.html">Branch &amp; Coverage Map</a>
                 <a href="tel:+916366118850">Call Support</a>
                 <a href="https://wa.me/916366118850?text=${encodeURIComponent('Hello DK Enterprise, I need assistance.')}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
               </div>
