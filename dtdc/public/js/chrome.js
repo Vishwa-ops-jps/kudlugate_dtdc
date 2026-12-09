@@ -408,7 +408,7 @@ if ('serviceWorker' in navigator) {
     if ('caches' in window) {
       caches.delete('dk-dtdc-cache-v1').catch(() => {});
     }
-    navigator.serviceWorker.register('/sw.js?v=79').then((reg) => {
+    navigator.serviceWorker.register('/sw.js?v=80').then((reg) => {
       if (reg && typeof reg.update === 'function') reg.update().catch(() => {});
     }).catch(() => {});
   });
@@ -827,8 +827,8 @@ function renderChrome() {
     const panel = document.createElement('div');
     panel.id = 'ai-panel';
     panel.style.cssText = 'position:fixed;left:24px;right:auto;bottom:90px;z-index:9999;width:340px;max-width:calc(100vw - 36px);height:440px;max-height:calc(100vh - 110px);background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(12,35,64,.3);display:none;flex-direction:column;overflow:hidden;font-family:inherit;border:1px solid #e2e8f0;';
-    panel.innerHTML = '<div style="background:#e31837;color:#fff;padding:12px 14px;font-weight:600;display:flex;justify-content:space-between;align-items:center;"><span>DK Enterprise Assistant</span><button type="button" id="ai-close" aria-label="Close" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer;">&times;</button></div>'
-      + '<div id="ai-msgs" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#f8fafc;"></div>'
+    panel.innerHTML = '<div style="background:linear-gradient(135deg,#0A1E3F 0%,#1D4ED8 100%);color:#fff;padding:12px 14px;font-weight:600;display:flex;justify-content:space-between;align-items:center;"><span>DK Enterprise Assistant</span><button type="button" id="ai-close" aria-label="Close" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer;">&times;</button></div>'
+      + '<div id="ai-msgs" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#f0f6ff;"></div>'
       + '<div class="ai-quick-chips">'
       + '<button type="button" class="ai-chip" data-q="What are your courier rates and pricing?">💰 Rates</button>'
       + '<button type="button" class="ai-chip" data-q="What are your store hours and opening timings?">🕒 Timings</button>'
@@ -838,7 +838,7 @@ function renderChrome() {
       + '<button type="button" class="ai-chip" data-q="Tell me about B2B corporate monthly billing">🏢 B2B Account</button>'
       + '<button type="button" class="ai-chip" data-q="What are your student luggage relocation rates?">🎒 Luggage</button>'
       + '</div>'
-      + '<div style="display:flex;gap:6px;padding:10px;border-top:1px solid #e2e8f0;background:#fff;"><input id="ai-input" type="text" maxlength="1000" placeholder="Ask about booking, rates..." style="flex:1;padding:9px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:14px;"><button type="button" id="ai-send" style="background:#e31837;color:#fff;border:0;border-radius:8px;padding:0 14px;cursor:pointer;font-weight:600;">Send</button></div>';
+      + '<div style="display:flex;gap:6px;padding:10px;border-top:1px solid #DBEAFE;background:#fff;"><input id="ai-input" type="text" maxlength="1000" placeholder="Ask about booking, rates..." style="flex:1;padding:9px 10px;border:1.5px solid #BFDBFE;border-radius:8px;font-size:14px;"><button type="button" id="ai-send" style="background:#1D4ED8;color:#fff;border:0;border-radius:8px;padding:0 14px;cursor:pointer;font-weight:600;">Send</button></div>';
     
     document.body.appendChild(panel);
     document.body.appendChild(btn);
@@ -858,7 +858,7 @@ function renderChrome() {
       const d = document.createElement('div');
       d.textContent = text;
       d.style.cssText = 'max-width:85%;padding:8px 11px;border-radius:12px;font-size:14px;line-height:1.4;white-space:pre-wrap;word-break:break-word;' +
-        (who === 'user' ? 'align-self:flex-end;background:#d71920;color:#fff;' : 'align-self:flex-start;background:#fff;color:#222;border:1px solid #e5e5e5;');
+        (who === 'user' ? 'align-self:flex-end;background:#1D4ED8;color:#fff;' : 'align-self:flex-start;background:#fff;color:#0A1E3F;border:1px solid #DBEAFE;');
       msgsEl.appendChild(d);
       msgsEl.scrollTop = msgsEl.scrollHeight;
       return d;
