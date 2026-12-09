@@ -408,7 +408,7 @@ if ('serviceWorker' in navigator) {
     if ('caches' in window) {
       caches.delete('dk-dtdc-cache-v1').catch(() => {});
     }
-    navigator.serviceWorker.register('/sw.js?v=81').then((reg) => {
+    navigator.serviceWorker.register('/sw.js?v=82').then((reg) => {
       if (reg && typeof reg.update === 'function') reg.update().catch(() => {});
     }).catch(() => {});
   });
@@ -508,13 +508,13 @@ function renderChrome() {
           </a>
           <button class="nav-toggle" aria-label="Menu">&#9776;</button>
           <div class="nav-links" data-nav-links>
-            <a href="/#slide-overview" data-scroll-target="slide-overview">Home</a>
-            <a href="/#slide-services" data-scroll-target="slide-services">Services</a>
-            <a href="/#slide-solutions" data-scroll-target="slide-solutions">B2B &amp; Global</a>
-            <a href="/#slide-hub" data-scroll-target="slide-hub">Kudlu Hub</a>
-            <a href="/#slide-reviews" data-scroll-target="slide-reviews">Reviews</a>
-            <a href="/#slide-contact" data-scroll-target="slide-contact">Contact</a>
+            <a href="/">Home</a>
+            <a href="/b2b.html">B2B</a>
+            <a href="/relocation.html">Relocation</a>
+            <a href="/international.html">International</a>
             <a href="https://www.dtdc.com/track-your-shipment/" target="_blank" rel="noopener noreferrer">Track</a>
+            <a href="/reviews.html">Reviews</a>
+            <a href="/contact.html">Contact</a>
             
             <div class="lang-switcher notranslate" id="lang-switcher" title="Language / ಭಾಷೆ / भाषा">
               <button type="button" class="lang-btn active" data-lang="en">EN</button>
@@ -1232,26 +1232,6 @@ function initSlidePresentationNav() {
     document.body.appendChild(rail);
   }
 
-  const navLinks = Array.from(document.querySelectorAll('.nav-links a[data-scroll-target]'));
-  const path = window.location.pathname;
-  const isHomePage = path === '/' || path === '/index.html' || path === '';
-
-  if (isHomePage && navLinks.length > 0) {
-    navLinks.forEach((link) => {
-      link.addEventListener('click', (e) => {
-        const targetId = link.getAttribute('data-scroll-target');
-        const targetEl = targetId ? document.getElementById(targetId) : null;
-        if (targetEl) {
-          e.preventDefault();
-          const openDrawer = document.querySelector('.nav-links.open');
-          if (openDrawer) openDrawer.classList.remove('open');
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          history.replaceState(null, '', '#' + targetId);
-        }
-      });
-    });
-  }
-
   function updateSlideProgress() {
     const scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
     const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -1270,15 +1250,6 @@ function initSlidePresentationNav() {
       dotButtons.forEach((item, idx) => {
         item.btn.classList.toggle('active', idx === activeIdx);
       });
-
-      if (isHomePage && navLinks.length > 0) {
-        const activeSecId = dotButtons[activeIdx] && dotButtons[activeIdx].sec ? dotButtons[activeIdx].sec.id : 'slide-overview';
-        navLinks.forEach((link) => {
-          const targetId = link.getAttribute('data-scroll-target');
-          const matches = targetId === activeSecId || (activeSecId === 'slide-coverage' && targetId === 'slide-hub');
-          link.classList.toggle('active', matches);
-        });
-      }
     }
   }
 
