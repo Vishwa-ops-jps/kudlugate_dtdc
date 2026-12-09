@@ -405,7 +405,12 @@ window.addEventListener('beforeinstallprompt', (e) => {
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
+    if ('caches' in window) {
+      caches.delete('dk-dtdc-cache-v1').catch(() => {});
+    }
+    navigator.serviceWorker.register('/sw.js?v=79').then((reg) => {
+      if (reg && typeof reg.update === 'function') reg.update().catch(() => {});
+    }).catch(() => {});
   });
 }
 
@@ -1090,11 +1095,8 @@ function initScrollAnimations() {
         if (aiBtn) aiBtn.classList.remove('robot-hidden');
         if (aiCloud && (!aiPanel || aiPanel.style.display !== 'flex')) aiCloud.classList.remove('cloud-hidden');
       } else if (scrollDelta > 0) {
-        // SCROLLING DOWN:
-        // Top header becomes invisible
-        if (nav && !isMobileNavOpen) {
-          nav.classList.add('nav-hidden');
-        }
+        // SCROLLING DOWN: Keep sticky nav visible for pure-scroll navigation
+        if (nav) nav.classList.remove('nav-hidden');
         // Bottom widgets become visible
         if (waBtn) waBtn.classList.remove('wa-hidden');
         if (aiBtn) aiBtn.classList.remove('robot-hidden');
