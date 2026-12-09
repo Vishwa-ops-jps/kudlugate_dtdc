@@ -408,7 +408,7 @@ if ('serviceWorker' in navigator) {
     if ('caches' in window) {
       caches.delete('dk-dtdc-cache-v1').catch(() => {});
     }
-    navigator.serviceWorker.register('/sw.js?v=82').then((reg) => {
+    navigator.serviceWorker.register('/sw.js?v=83').then((reg) => {
       if (reg && typeof reg.update === 'function') reg.update().catch(() => {});
     }).catch(() => {});
   });
@@ -827,18 +827,18 @@ function renderChrome() {
     const panel = document.createElement('div');
     panel.id = 'ai-panel';
     panel.style.cssText = 'position:fixed;left:24px;right:auto;bottom:90px;z-index:9999;width:340px;max-width:calc(100vw - 36px);height:440px;max-height:calc(100vh - 110px);background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(12,35,64,.3);display:none;flex-direction:column;overflow:hidden;font-family:inherit;border:1px solid #e2e8f0;';
-    panel.innerHTML = '<div style="background:linear-gradient(135deg,#09101D 0%,#1E293B 100%);color:#fff;padding:12px 14px;font-weight:600;display:flex;justify-content:space-between;align-items:center;"><span>DK Enterprise Assistant</span><button type="button" id="ai-close" aria-label="Close" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer;">&times;</button></div>'
-      + '<div id="ai-msgs" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#f1f5f9;"></div>'
+    panel.innerHTML = '<div style="background:#e31837;color:#fff;padding:12px 14px;font-weight:600;display:flex;justify-content:space-between;align-items:center;"><span>DK Enterprise Assistant</span><button type="button" id="ai-close" aria-label="Close" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer;">&times;</button></div>'
+      + '<div id="ai-msgs" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#f8fafc;"></div>'
       + '<div class="ai-quick-chips">'
-      + '<button type="button" class="ai-chip" data-q="What are your courier rates and pricing?">Rates</button>'
-      + '<button type="button" class="ai-chip" data-q="What are your store hours and opening timings?">Timings</button>'
-      + '<button type="button" class="ai-chip" data-q="How can I book a doorstep parcel pickup?">Pickup</button>'
-      + '<button type="button" class="ai-chip" data-q="Tell me about international courier and medicine delivery abroad">International</button>'
-      + '<button type="button" class="ai-chip" data-q="Where is your branch located and how do I reach?">Location</button>'
-      + '<button type="button" class="ai-chip" data-q="Tell me about B2B corporate monthly billing">B2B Account</button>'
-      + '<button type="button" class="ai-chip" data-q="What are your student luggage relocation rates?">Relocation</button>'
+      + '<button type="button" class="ai-chip" data-q="What are your courier rates and pricing?">💰 Rates</button>'
+      + '<button type="button" class="ai-chip" data-q="What are your store hours and opening timings?">🕒 Timings</button>'
+      + '<button type="button" class="ai-chip" data-q="How can I book a doorstep parcel pickup?">📦 Pickup</button>'
+      + '<button type="button" class="ai-chip" data-q="Tell me about international courier and medicine delivery abroad">🌍 International</button>'
+      + '<button type="button" class="ai-chip" data-q="Where is your branch located and how do I reach?">📍 Location</button>'
+      + '<button type="button" class="ai-chip" data-q="Tell me about B2B corporate monthly billing">🏢 B2B Account</button>'
+      + '<button type="button" class="ai-chip" data-q="What are your student luggage relocation rates?">🎒 Luggage</button>'
       + '</div>'
-      + '<div style="display:flex;gap:6px;padding:10px;border-top:1px solid #CBD5E1;background:#fff;"><input id="ai-input" type="text" maxlength="1000" placeholder="Ask about booking, dispatch or services..." style="flex:1;padding:9px 10px;border:1.5px solid #CBD5E1;border-radius:8px;font-size:14px;"><button type="button" id="ai-send" style="background:#0D9488;color:#fff;border:0;border-radius:8px;padding:0 14px;cursor:pointer;font-weight:600;">Send</button></div>';
+      + '<div style="display:flex;gap:6px;padding:10px;border-top:1px solid #e2e8f0;background:#fff;"><input id="ai-input" type="text" maxlength="1000" placeholder="Ask about booking, rates..." style="flex:1;padding:9px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:14px;"><button type="button" id="ai-send" style="background:#e31837;color:#fff;border:0;border-radius:8px;padding:0 14px;cursor:pointer;font-weight:600;">Send</button></div>';
     
     document.body.appendChild(panel);
     document.body.appendChild(btn);
@@ -858,7 +858,7 @@ function renderChrome() {
       const d = document.createElement('div');
       d.textContent = text;
       d.style.cssText = 'max-width:85%;padding:8px 11px;border-radius:12px;font-size:14px;line-height:1.4;white-space:pre-wrap;word-break:break-word;' +
-        (who === 'user' ? 'align-self:flex-end;background:#0F172A;color:#fff;' : 'align-self:flex-start;background:#fff;color:#0F172A;border:1px solid #CBD5E1;');
+        (who === 'user' ? 'align-self:flex-end;background:#d71920;color:#fff;' : 'align-self:flex-start;background:#fff;color:#222;border:1px solid #e5e5e5;');
       msgsEl.appendChild(d);
       msgsEl.scrollTop = msgsEl.scrollHeight;
       return d;
