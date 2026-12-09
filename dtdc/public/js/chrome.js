@@ -408,7 +408,7 @@ if ('serviceWorker' in navigator) {
     if ('caches' in window) {
       caches.delete('dk-dtdc-cache-v1').catch(() => {});
     }
-    navigator.serviceWorker.register('/sw.js?v=84').then((reg) => {
+    navigator.serviceWorker.register('/sw.js?v=85').then((reg) => {
       if (reg && typeof reg.update === 'function') reg.update().catch(() => {});
     }).catch(() => {});
   });
@@ -617,112 +617,7 @@ function renderChrome() {
     btn.type = 'button';
     btn.className = 'robot-ai-btn';
     btn.setAttribute('aria-label', 'Chat with AI Assistant');
-    btn.innerHTML = `
-      <svg class="robot-svg" viewBox="0 0 100 115" aria-hidden="true">
-        <defs>
-          <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#FFFFFF"/>
-            <stop offset="60%" stop-color="#F1F5F9"/>
-            <stop offset="100%" stop-color="#CBD5E1"/>
-          </linearGradient>
-          <linearGradient id="blueCapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#2563EB"/>
-            <stop offset="100%" stop-color="#1D4ED8"/>
-          </linearGradient>
-          <linearGradient id="visorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#1E3A8A"/>
-            <stop offset="100%" stop-color="#0F172A"/>
-          </linearGradient>
-          <radialGradient id="eyeGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#38BDF8"/>
-            <stop offset="65%" stop-color="#0284C7"/>
-            <stop offset="100%" stop-color="#0F172A"/>
-          </radialGradient>
-          <linearGradient id="redBallGrad" x1="30%" y1="20%" x2="80%" y2="80%">
-            <stop offset="0%" stop-color="#FF4D4D"/>
-            <stop offset="40%" stop-color="#E31837"/>
-            <stop offset="100%" stop-color="#880000"/>
-          </linearGradient>
-        </defs>
-
-        <!-- Ground Hover Shadow -->
-        <ellipse cx="50" cy="110" rx="22" ry="4" fill="#0C2340" class="robot-shadow"/>
-
-        <!-- Dual Antennas with Red Glossy Spheres -->
-        <path d="M28 26 L19 12" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="18" cy="11" r="5" fill="url(#redBallGrad)"/>
-        <circle cx="16.5" cy="9.5" r="1.5" fill="#FFFFFF" opacity="0.85"/>
-
-        <path d="M72 26 L81 12" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="82" cy="11" r="5" fill="url(#redBallGrad)"/>
-        <circle cx="80.5" cy="9.5" r="1.5" fill="#FFFFFF" opacity="0.85"/>
-
-        <!-- Earphone modules with red trim -->
-        <rect x="14" y="27" width="9" height="19" rx="4.5" fill="url(#bodyGrad)" stroke="#CBD5E1" stroke-width="1.2"/>
-        <path d="M16 32 L16 41" stroke="#E31837" stroke-width="2" stroke-linecap="round"/>
-        
-        <rect x="77" y="27" width="9" height="19" rx="4.5" fill="url(#bodyGrad)" stroke="#CBD5E1" stroke-width="1.2"/>
-        <path d="M84 32 L84 41" stroke="#E31837" stroke-width="2" stroke-linecap="round"/>
-
-        <!-- Head Group with subtle bob -->
-        <g class="robot-head-bob">
-          <!-- Helmet -->
-          <rect x="21" y="16" width="58" height="46" rx="23" fill="url(#bodyGrad)" stroke="#CBD5E1" stroke-width="1.3"/>
-          
-          <!-- Blue Top Crest -->
-          <path d="M30 25 C30 17, 70 17, 70 25 C66 31, 34 31, 30 25 Z" fill="url(#blueCapGrad)"/>
-          <!-- White Forehead Plate -->
-          <path d="M43 16.5 L57 16.5 L54 27 L46 27 Z" fill="#FFFFFF"/>
-
-          <!-- Blue Visor Mask -->
-          <rect x="25" y="26" width="50" height="24" rx="11" fill="url(#visorGrad)" stroke="#1D4ED8" stroke-width="1.4"/>
-
-          <!-- Eyebrows -->
-          <path d="M31 23 Q36 20 42 23" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-          <path d="M58 23 Q64 20 69 23" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-
-          <!-- Left Anime Eye -->
-          <ellipse cx="37" cy="38" rx="6.5" ry="8" fill="url(#eyeGlow)"/>
-          <ellipse cx="37" cy="38.5" rx="5" ry="6.5" fill="#061224"/>
-          <circle cx="35" cy="35.5" r="2.2" fill="#FFFFFF" class="robot-eye-shine"/>
-          <circle cx="39" cy="41.5" r="1.1" fill="#FFFFFF"/>
-
-          <!-- Right Anime Eye -->
-          <ellipse cx="63" cy="38" rx="6.5" ry="8" fill="url(#eyeGlow)"/>
-          <ellipse cx="63" cy="38.5" rx="5" ry="6.5" fill="#061224"/>
-          <circle cx="61" cy="35.5" r="2.2" fill="#FFFFFF" class="robot-eye-shine"/>
-          <circle cx="65" cy="41.5" r="1.1" fill="#FFFFFF"/>
-
-          <!-- Chin Speaker Accent -->
-          <rect x="47" y="54" width="6" height="2" rx="1" fill="#E31837"/>
-        </g>
-
-        <!-- Neck Joint -->
-        <rect x="45" y="60" width="10" height="4" rx="2" fill="#64748B"/>
-
-        <!-- Glossy Hover Pod Torso -->
-        <path d="M30 63 C30 59, 70 59, 70 63 C74 78, 62 100, 50 104 C38 100, 26 78, 30 63 Z" fill="url(#bodyGrad)" stroke="#CBD5E1" stroke-width="1.3"/>
-        
-        <!-- Chest Red Trim Curve -->
-        <path d="M35 67 Q50 77 65 67" stroke="#E31837" stroke-width="2" stroke-linecap="round" fill="none"/>
-
-        <!-- Red Triangular DTDC Chest Core -->
-        <polygon points="50,71 44,80 56,80" fill="url(#redBallGrad)"/>
-
-        <!-- Left Articulated Arm (Magnetic Shoulder) -->
-        <g class="robot-arm-left">
-          <circle cx="27" cy="69" r="4.5" fill="url(#redBallGrad)"/>
-          <path d="M26 70 Q16 75 18 88" stroke="url(#bodyGrad)" stroke-width="7" stroke-linecap="round" fill="none"/>
-          <circle cx="18" cy="88" r="3.8" fill="#1D4ED8"/>
-        </g>
-
-        <!-- Right Articulated Arm (Magnetic Shoulder) -->
-        <g class="robot-arm-right">
-          <circle cx="73" cy="69" r="4.5" fill="url(#redBallGrad)"/>
-          <path d="M74 70 Q84 75 82 88" stroke="url(#bodyGrad)" stroke-width="7" stroke-linecap="round" fill="none"/>
-          <circle cx="82" cy="88" r="3.8" fill="#1D4ED8"/>
-        </g>
-      </svg>`;
+    btn.innerHTML = '<img src="/images/ai-robot-realistic.jpg?v=85" alt="DK Enterprise AI Assistant Robot" class="robot-avatar-img"><span class="robot-online-dot" aria-hidden="true"></span>';
 
     // Speech / Thought Cloud Bubble above Robot Head
     const cloud = document.createElement('div');
@@ -827,7 +722,7 @@ function renderChrome() {
     const panel = document.createElement('div');
     panel.id = 'ai-panel';
     panel.style.cssText = 'position:fixed;left:24px;right:auto;bottom:90px;z-index:9999;width:340px;max-width:calc(100vw - 36px);height:440px;max-height:calc(100vh - 110px);background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(12,35,64,.3);display:none;flex-direction:column;overflow:hidden;font-family:inherit;border:1px solid #e2e8f0;';
-    panel.innerHTML = '<div style="background:#e31837;color:#fff;padding:12px 14px;font-weight:600;display:flex;justify-content:space-between;align-items:center;"><span>DK Enterprise Assistant</span><button type="button" id="ai-close" aria-label="Close" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer;">&times;</button></div>'
+    panel.innerHTML = '<div style="background:#e31837;color:#fff;padding:10px 14px;font-weight:600;display:flex;justify-content:space-between;align-items:center;"><span style="display:flex;align-items:center;gap:9px;"><img src="/images/ai-robot-realistic.jpg?v=85" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:52% 20%;border:1.5px solid rgba(255,255,255,0.9);">DK Enterprise Assistant</span><button type="button" id="ai-close" aria-label="Close" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer;">&times;</button></div>'
       + '<div id="ai-msgs" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#f8fafc;"></div>'
       + '<div class="ai-quick-chips">'
       + '<button type="button" class="ai-chip" data-q="What are your courier rates and pricing?">💰 Rates</button>'
