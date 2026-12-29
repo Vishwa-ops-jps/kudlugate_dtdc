@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dk-dtdc-cache-v86';
+const CACHE_NAME = 'dk-dtdc-cache-v87';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

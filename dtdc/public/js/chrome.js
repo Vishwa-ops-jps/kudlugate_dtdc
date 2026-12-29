@@ -408,7 +408,7 @@ if ('serviceWorker' in navigator) {
     if ('caches' in window) {
       caches.delete('dk-dtdc-cache-v1').catch(() => {});
     }
-    navigator.serviceWorker.register('/sw.js?v=86').then((reg) => {
+    navigator.serviceWorker.register('/sw.js?v=87').then((reg) => {
       if (reg && typeof reg.update === 'function') reg.update().catch(() => {});
     }).catch(() => {});
   });
@@ -843,6 +843,9 @@ function renderChrome() {
     document.body.appendChild(panel);
     document.body.appendChild(btn);
     document.body.appendChild(cloud);
+    if (typeof initPbrRobot3D === 'function') {
+      initPbrRobot3D(btn);
+    }
 
     // Clicking Cloud Bubble opens chat
     cloud.addEventListener('click', () => {
@@ -1657,4 +1660,707 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 }, { once: true });
+
+/* ============================================================
+   PBR TEXTURED & DETAILED-GEOMETRY 3D COMPANION ROBOT (WebGL)
+   ============================================================ */
+
+/**
+ * Generates procedural PBR bump and roughness CanvasTextures for ceramic alloy,
+ * brushed navy titanium, carbon micro-weave, and soft contact shadow.
+ */
+function createPbrRobotTextures(THREE) {
+  function makeCanvas(size, drawFn, repeat) {
+    const c = document.createElement('canvas');
+    c.width = size;
+    c.height = size;
+    const ctx = c.getContext('2d');
+    drawFn(ctx, size);
+    const tex = new THREE.CanvasTexture(c);
+    if (repeat > 1) {
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(repeat, repeat);
+    }
+    return tex;
+  }
+
+  // Pearl ceramic alloy bump + micro-seams + hex rivets
+  const armorBump = makeCanvas(256, (ctx, s) => {
+    ctx.fillStyle = '#c8c8c8';
+    ctx.fillRect(0, 0, s, s);
+    for (let y = 0; y < s; y += 2) {
+      const v = 190 + Math.floor((Math.sin(y * 0.7) + 1) * 14);
+      ctx.fillStyle = `rgb(${v},${v},${v})`;
+      ctx.fillRect(0, y, s, 1);
+    }
+    // Panel seam lines
+    ctx.strokeStyle = '#3a3a3a';
+    ctx.lineWidth = 2;
+    [64, 128, 192].forEach((pos) => {
+      ctx.beginPath();
+      ctx.moveTo(0, pos);
+      ctx.lineTo(s, pos);
+      ctx.stroke();
+    });
+    ctx.beginPath();
+    ctx.moveTo(128, 0);
+    ctx.lineTo(128, s);
+    ctx.stroke();
+    // Subtle corner rivets along panel seams
+    ctx.fillStyle = '#555555';
+    [24, 104, 152, 232].forEach((rx) => {
+      [56, 72, 120, 136, 184, 200].forEach((ry) => {
+        ctx.beginPath();
+        ctx.arc(rx, ry, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    });
+  }, 1);
+
+  const armorRough = makeCanvas(256, (ctx, s) => {
+    ctx.fillStyle = '#323232';
+    ctx.fillRect(0, 0, s, s);
+    for (let i = 0; i < 600; i++) {
+      const x = (i * 53) % s;
+      const y = (i * 97) % s;
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)';
+      ctx.fillRect(x, y, 16, 1);
+    }
+    ctx.strokeStyle = '#b0b0b0';
+    ctx.lineWidth = 2.5;
+    [64, 128, 192].forEach((pos) => {
+      ctx.beginPath();
+      ctx.moveTo(0, pos);
+      ctx.lineTo(s, pos);
+      ctx.stroke();
+    });
+  }, 1);
+
+  // Brushed anodized titanium streaks
+  const titaniumBump = makeCanvas(256, (ctx, s) => {
+    ctx.fillStyle = '#909090';
+    ctx.fillRect(0, 0, s, s);
+    for (let i = 0; i < 900; i++) {
+      const y = (i * 29) % s;
+      const shade = 110 + (i % 70);
+      ctx.fillStyle = `rgb(${shade},${shade},${shade})`;
+      ctx.fillRect(0, y, s, 1);
+    }
+    ctx.strokeStyle = '#2d2d2d';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(8, 8, s - 16, s - 16);
+  }, 2);
+
+  // Carbon-fiber diagonal 2x2 weave
+  const carbonBump = makeCanvas(64, (ctx, s) => {
+    ctx.fillStyle = '#2a2a2a';
+    ctx.fillRect(0, 0, s, s);
+    for (let y = 0; y < s; y += 8) {
+      for (let x = 0; x < s; x += 8) {
+        const alt = ((x + y) / 8) % 2 === 0;
+        ctx.fillStyle = alt ? '#888888' : '#4a4a4a';
+        ctx.fillRect(x, y, 7, 3);
+        ctx.fillStyle = alt ? '#4a4a4a' : '#888888';
+        ctx.fillRect(x, y + 4, 3, 4);
+      }
+    }
+  }, 6);
+
+  // Soft hover contact shadow
+  const shadowTex = makeCanvas(128, (ctx, s) => {
+    const g = ctx.createRadialGradient(s / 2, s / 2, 4, s / 2, s / 2, s / 2);
+    g.addColorStop(0, 'rgba(8, 22, 46, 0.55)');
+    g.addColorStop(0.55, 'rgba(8, 22, 46, 0.22)');
+    g.addColorStop(1, 'rgba(8, 22, 46, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, s, s);
+  }, 1);
+
+  return { armorBump, armorRough, titaniumBump, carbonBump, shadowTex };
+}
+
+/**
+ * Generates an offline HDR-like studio reflection environment map via PMREMGenerator.
+ */
+function createPbrStudioEnv(THREE, renderer) {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(0x0c192c);
+
+  const panels = [
+    { pos: [0, 8, 2], rot: [Math.PI / 2, 0, 0], size: [12, 12], color: 0xffffff },
+    { pos: [-7, 3, 5], rot: [0, Math.PI / 3, 0], size: [8, 10], color: 0xbae6fd },
+    { pos: [7, 2, 4], rot: [0, -Math.PI / 3, 0], size: [8, 10], color: 0xffe4e6 },
+    { pos: [0, 2, -8], rot: [0, 0, 0], size: [14, 10], color: 0x38bdf8 },
+    { pos: [0, -7, 0], rot: [-Math.PI / 2, 0, 0], size: [14, 14], color: 0x1e3a8a }
+  ];
+  panels.forEach((p) => {
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(p.size[0], p.size[1]),
+      new THREE.MeshBasicMaterial({ color: p.color, side: THREE.DoubleSide })
+    );
+    m.position.set(p.pos[0], p.pos[1], p.pos[2]);
+    m.rotation.set(p.rot[0], p.rot[1], p.rot[2]);
+    envScene.add(m);
+  });
+
+  const envRT = pmrem.fromScene(envScene, 0.04);
+  pmrem.dispose();
+  return envRT.texture;
+}
+
+/**
+ * Builds the detailed multi-part articulated 3D PBR robot hierarchy.
+ */
+function buildDetailedRobotRig(THREE, textures) {
+  const mats = {
+    pearlArmor: new THREE.MeshPhysicalMaterial({
+      color: 0xf8fafc,
+      metalness: 0.28,
+      roughness: 0.24,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.08,
+      bumpMap: textures.armorBump,
+      bumpScale: 0.014,
+      roughnessMap: textures.armorRough,
+      envMapIntensity: 1.35
+    }),
+    navyTitanium: new THREE.MeshPhysicalMaterial({
+      color: 0x0c2340,
+      metalness: 0.84,
+      roughness: 0.26,
+      clearcoat: 0.65,
+      clearcoatRoughness: 0.14,
+      bumpMap: textures.titaniumBump,
+      bumpScale: 0.012,
+      envMapIntensity: 1.45
+    }),
+    crimsonMetal: new THREE.MeshPhysicalMaterial({
+      color: 0xe31837,
+      metalness: 0.68,
+      roughness: 0.18,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.06,
+      envMapIntensity: 1.5
+    }),
+    chromeServo: new THREE.MeshStandardMaterial({
+      color: 0xdbe4f0,
+      metalness: 0.94,
+      roughness: 0.16,
+      bumpMap: textures.titaniumBump,
+      bumpScale: 0.008,
+      envMapIntensity: 1.6
+    }),
+    carbonWeave: new THREE.MeshStandardMaterial({
+      color: 0x1e293b,
+      metalness: 0.45,
+      roughness: 0.42,
+      bumpMap: textures.carbonBump,
+      bumpScale: 0.016,
+      envMapIntensity: 0.9
+    }),
+    obsidianGlass: new THREE.MeshPhysicalMaterial({
+      color: 0x050b16,
+      metalness: 0.15,
+      roughness: 0.04,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.02,
+      reflectivity: 1.0,
+      envMapIntensity: 1.8
+    }),
+    cyanGlow: new THREE.MeshStandardMaterial({
+      color: 0x7dd3fc,
+      emissive: 0x38bdf8,
+      emissiveIntensity: 2.2,
+      roughness: 0.15,
+      metalness: 0.1
+    }),
+    coreWhiteGlow: new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      emissive: 0xbae6fd,
+      emissiveIntensity: 1.8,
+      roughness: 0.1
+    })
+  };
+
+  const rootGroup = new THREE.Group();
+  const hoverGroup = new THREE.Group();
+  rootGroup.add(hoverGroup);
+
+  // Soft floor contact shadow
+  const shadowMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.42, 0.46),
+    new THREE.MeshBasicMaterial({ map: textures.shadowTex, transparent: true, depthWrite: false })
+  );
+  shadowMesh.rotation.x = -Math.PI / 2;
+  shadowMesh.position.set(0, -1.52, 0);
+  rootGroup.add(shadowMesh);
+
+  // ---- TORSO ASSEMBLY ----
+  const torsoGroup = new THREE.Group();
+  torsoGroup.position.set(0, -0.35, 0);
+  hoverGroup.add(torsoGroup);
+
+  // Aerodynamic lathe chassis (flared chest -> tapered waist -> turbine pod base)
+  const lathePts = [
+    new THREE.Vector2(0.01, -0.82),
+    new THREE.Vector2(0.24, -0.78),
+    new THREE.Vector2(0.36, -0.58),
+    new THREE.Vector2(0.34, -0.25),
+    new THREE.Vector2(0.49, 0.08),
+    new THREE.Vector2(0.55, 0.34),
+    new THREE.Vector2(0.48, 0.50),
+    new THREE.Vector2(0.24, 0.54),
+    new THREE.Vector2(0.01, 0.55)
+  ];
+  const torsoMesh = new THREE.Mesh(new THREE.LatheGeometry(lathePts, 36), mats.pearlArmor);
+  torsoMesh.scale.set(1.06, 1.0, 0.84);
+  torsoGroup.add(torsoMesh);
+
+  // Navy anodized shoulder yoke & collar
+  const yoke = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.075, 16, 36), mats.navyTitanium);
+  yoke.rotation.x = Math.PI / 2.2;
+  yoke.position.set(0, 0.47, 0.02);
+  yoke.scale.set(1.18, 0.88, 1.0);
+  torsoGroup.add(yoke);
+
+  // Crimson chest belt & armor trim rings
+  const waistTrim = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.026, 12, 36), mats.crimsonMetal);
+  waistTrim.rotation.x = Math.PI / 2;
+  waistTrim.position.set(0, -0.30, 0);
+  waistTrim.scale.set(1.05, 0.84, 1.0);
+  torsoGroup.add(waistTrim);
+
+  // Flank cooling louver ribs (3 per side)
+  [-1, 1].forEach((side) => {
+    for (let i = 0; i < 3; i++) {
+      const vent = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.028, 0.06), mats.carbonWeave);
+      vent.position.set(side * 0.44, 0.08 - i * 0.075, 0.14);
+      vent.rotation.y = side * 0.58;
+      vent.rotation.z = side * -0.14;
+      torsoGroup.add(vent);
+    }
+  });
+
+  // Recessed DTDC Delta Chest Core
+  const chestCoreGroup = new THREE.Group();
+  chestCoreGroup.position.set(0, 0.14, 0.43);
+  chestCoreGroup.rotation.x = -0.14;
+  torsoGroup.add(chestCoreGroup);
+
+  const deltaSocket = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.24, 0.07, 3), mats.carbonWeave);
+  deltaSocket.rotation.x = Math.PI / 2;
+  deltaSocket.rotation.y = Math.PI;
+  chestCoreGroup.add(deltaSocket);
+
+  const coreHalo = new THREE.Mesh(new THREE.TorusGeometry(0.155, 0.018, 12, 24), mats.cyanGlow);
+  coreHalo.position.z = 0.022;
+  chestCoreGroup.add(coreHalo);
+
+  const deltaPrism = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.06, 3), mats.crimsonMetal);
+  deltaPrism.rotation.x = Math.PI / 2;
+  deltaPrism.rotation.y = Math.PI;
+  deltaPrism.position.z = 0.038;
+  chestCoreGroup.add(deltaPrism);
+
+  // Bottom Hover Turbine Ring + Spinning Rotor Blades
+  const thrusterHousing = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.18, 0.12, 24), mats.navyTitanium);
+  thrusterHousing.position.set(0, -0.82, 0);
+  torsoGroup.add(thrusterHousing);
+
+  const plasmaRing = new THREE.Mesh(new THREE.TorusGeometry(0.20, 0.026, 12, 32), mats.cyanGlow);
+  plasmaRing.rotation.x = Math.PI / 2;
+  plasmaRing.position.set(0, -0.87, 0);
+  torsoGroup.add(plasmaRing);
+
+  const turbineRotor = new THREE.Group();
+  turbineRotor.position.set(0, -0.86, 0);
+  for (let b = 0; b < 4; b++) {
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.015, 0.045), mats.chromeServo);
+    blade.rotation.y = (b * Math.PI) / 4;
+    turbineRotor.add(blade);
+  }
+  torsoGroup.add(turbineRotor);
+
+  // ---- HYDRAULIC NECK COLUMN ----
+  const neckGroup = new THREE.Group();
+  neckGroup.position.set(0, 0.22, 0);
+  hoverGroup.add(neckGroup);
+
+  const mainNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.16, 0.22, 20), mats.carbonWeave);
+  neckGroup.add(mainNeck);
+
+  [-0.12, 0.12].forEach((px) => {
+    const piston = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.20, 12), mats.chromeServo);
+    piston.position.set(px, 0, -0.02);
+    neckGroup.add(piston);
+  });
+
+  // ---- DETAILED ARTICULATED HEAD ASSEMBLY ----
+  const headGroup = new THREE.Group();
+  headGroup.position.set(0, 0.68, 0);
+  hoverGroup.add(headGroup);
+
+  // Main contoured pearl helmet shell
+  const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.50, 36, 28), mats.pearlArmor);
+  helmet.scale.set(1.12, 0.94, 0.96);
+  headGroup.add(helmet);
+
+  // Top brushed navy anodized armor crest + central pearl spine
+  const topCrest = new THREE.Mesh(new THREE.SphereGeometry(0.515, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.36), mats.navyTitanium);
+  topCrest.scale.set(1.06, 0.96, 0.94);
+  topCrest.position.set(0, 0.02, -0.02);
+  headGroup.add(topCrest);
+
+  const dorsalFin = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.14, 0.56), mats.pearlArmor);
+  dorsalFin.position.set(0, 0.44, -0.04);
+  headGroup.add(dorsalFin);
+
+  // Armored carbon visor bezel
+  const visorBezel = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.038, 16, 36), mats.carbonWeave);
+  visorBezel.position.set(0, -0.01, 0.31);
+  visorBezel.scale.set(1.18, 0.74, 0.65);
+  headGroup.add(visorBezel);
+
+  // Glossy curved obsidian visor glass
+  const visorGlass = new THREE.Mesh(new THREE.SphereGeometry(0.41, 32, 24), mats.obsidianGlass);
+  visorGlass.scale.set(1.05, 0.66, 0.56);
+  visorGlass.position.set(0, -0.01, 0.25);
+  headGroup.add(visorGlass);
+
+  // Glowing multi-layer optics inside visor (Eyes + Iris Halo + Friendly Smile)
+  const leftEye = new THREE.Group();
+  leftEye.position.set(-0.16, 0.02, 0.46);
+  leftEye.rotation.y = -0.22;
+  headGroup.add(leftEye);
+
+  const rightEye = new THREE.Group();
+  rightEye.position.set(0.16, 0.02, 0.46);
+  rightEye.rotation.y = 0.22;
+  headGroup.add(rightEye);
+
+  [leftEye, rightEye].forEach((eyeGrp) => {
+    const irisHalo = new THREE.Mesh(new THREE.TorusGeometry(0.068, 0.016, 12, 24), mats.cyanGlow);
+    eyeGrp.add(irisHalo);
+    const pupilCore = new THREE.Mesh(new THREE.SphereGeometry(0.044, 16, 14), mats.coreWhiteGlow);
+    pupilCore.scale.set(1, 1.15, 0.45);
+    eyeGrp.add(pupilCore);
+  });
+
+  // Subtle curved friendly cyber-smile arc
+  const smileArc = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.012, 10, 20, Math.PI * 0.75), mats.cyanGlow);
+  smileArc.position.set(0, -0.095, 0.455);
+  smileArc.rotation.z = Math.PI * 1.125;
+  headGroup.add(smileArc);
+
+  // Chin micro-vent slats
+  for (let c = -1; c <= 1; c++) {
+    const chinSlat = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.015, 0.04), mats.navyTitanium);
+    chinSlat.position.set(0, -0.34 + c * 0.028, 0.40);
+    headGroup.add(chinSlat);
+  }
+
+  // Bilateral Comms Ear Pods + Whip Antennas + Crimson Spheres
+  [-1, 1].forEach((side) => {
+    const earCup = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.12, 24), mats.navyTitanium);
+    earCup.rotation.z = Math.PI / 2;
+    earCup.position.set(side * 0.56, 0.0, 0);
+    headGroup.add(earCup);
+
+    const earTrim = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.018, 12, 24), mats.crimsonMetal);
+    earTrim.rotation.y = Math.PI / 2;
+    earTrim.position.set(side * 0.62, 0.0, 0);
+    headGroup.add(earTrim);
+
+    const antGroup = new THREE.Group();
+    antGroup.position.set(side * 0.56, 0.14, -0.02);
+    antGroup.rotation.z = side * -0.26;
+    headGroup.add(antGroup);
+
+    const antBase = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.048, 0.06, 12), mats.chromeServo);
+    antBase.position.y = 0.02;
+    antGroup.add(antBase);
+
+    const antMast = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.024, 0.28, 10), mats.chromeServo);
+    antMast.position.y = 0.18;
+    antGroup.add(antMast);
+
+    const antOrb = new THREE.Mesh(new THREE.SphereGeometry(0.062, 18, 14), mats.crimsonMetal);
+    antOrb.position.y = 0.34;
+    antGroup.add(antOrb);
+  });
+
+  // ---- ARTICULATED MULTI-JOINT ARMS & HANDS ----
+  function buildArm(side) {
+    const armRoot = new THREE.Group();
+    armRoot.position.set(side * 0.61, 0.02, 0.02);
+    hoverGroup.add(armRoot);
+
+    // Shoulder actuator ball + curved titanium pauldron
+    const shoulderJoint = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 16), mats.crimsonMetal);
+    armRoot.add(shoulderJoint);
+
+    const pauldron = new THREE.Mesh(
+      new THREE.SphereGeometry(0.185, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.52),
+      mats.navyTitanium
+    );
+    pauldron.position.set(side * 0.04, 0.03, 0);
+    pauldron.rotation.z = side * -0.45;
+    armRoot.add(pauldron);
+
+    // Upper arm shell
+    const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.072, 0.30, 18), mats.pearlArmor);
+    upperArm.position.set(side * 0.04, -0.21, 0);
+    upperArm.rotation.z = side * 0.12;
+    armRoot.add(upperArm);
+
+    // Chrome elbow servo pivot
+    const elbowGroup = new THREE.Group();
+    elbowGroup.position.set(side * 0.06, -0.37, 0.02);
+    armRoot.add(elbowGroup);
+
+    const elbowBall = new THREE.Mesh(new THREE.SphereGeometry(0.082, 16, 14), mats.chromeServo);
+    elbowGroup.add(elbowBall);
+
+    // Forearm gauntlet + crimson cuff
+    const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.068, 0.28, 18), mats.pearlArmor);
+    forearm.position.set(0, -0.16, 0.04);
+    forearm.rotation.x = -0.22;
+    elbowGroup.add(forearm);
+
+    const wristCuff = new THREE.Mesh(new THREE.TorusGeometry(0.072, 0.014, 10, 20), mats.crimsonMetal);
+    wristCuff.rotation.x = Math.PI / 2 - 0.22;
+    wristCuff.position.set(0, -0.28, 0.065);
+    elbowGroup.add(wristCuff);
+
+    // Articulated Hand (Palm + Angled Thumb + 4 Multi-Finger Cylinders)
+    const handGroup = new THREE.Group();
+    handGroup.position.set(0, -0.34, 0.08);
+    handGroup.rotation.x = -0.22;
+    elbowGroup.add(handGroup);
+
+    const palm = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.10, 0.055), mats.navyTitanium);
+    handGroup.add(palm);
+
+    const thumb = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.017, 0.08, 8), mats.pearlArmor);
+    thumb.position.set(-side * 0.065, -0.01, 0.02);
+    thumb.rotation.z = side * -0.65;
+    handGroup.add(thumb);
+
+    for (let f = 0; f < 4; f++) {
+      const fx = -0.036 + f * 0.024;
+      const finger = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.013, 0.075, 8), mats.pearlArmor);
+      finger.position.set(fx, -0.08, 0.005);
+      finger.rotation.x = 0.25;
+      handGroup.add(finger);
+    }
+
+    return { armRoot, elbowGroup };
+  }
+
+  const leftArm = buildArm(-1);
+  const rightArm = buildArm(1);
+
+  return {
+    rootGroup,
+    hoverGroup,
+    torsoGroup,
+    headGroup,
+    leftEye,
+    rightEye,
+    leftArm,
+    rightArm,
+    coreHalo,
+    plasmaRing,
+    turbineRotor,
+    shadowMesh
+  };
+}
+
+/**
+ * Mounts the WebGL PBR 3D Companion Robot inside the #ai-float button with graceful SVG fallback.
+ */
+function initPbrRobot3D(btn) {
+  if (!btn || btn.dataset.pbrMounted) return;
+  btn.dataset.pbrMounted = '1';
+
+  // Detect WebGL capability safely
+  try {
+    const testCanvas = document.createElement('canvas');
+    const gl = testCanvas.getContext('webgl') || testCanvas.getContext('experimental-webgl');
+    if (!gl) return;
+  } catch (e) {
+    return;
+  }
+
+  function startScene() {
+    if (!window.THREE || btn.querySelector('.robot-3d-canvas')) return;
+    const THREE = window.THREE;
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+    } catch (e) {
+      return;
+    }
+
+    const w = Math.max(btn.clientWidth || 92, 64);
+    const h = Math.max(btn.clientHeight || 108, 74);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w, h, false);
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.22;
+
+    const canvas = renderer.domElement;
+    canvas.className = 'robot-3d-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+
+    const scene = new THREE.Scene();
+    scene.environment = createPbrStudioEnv(THREE, renderer);
+
+    const camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 30);
+    camera.position.set(0, 0.05, 5.15);
+
+    // Three-point physical studio lighting
+    const hemi = new THREE.HemisphereLight(0xe0f2fe, 0x0c2340, 0.85);
+    scene.add(hemi);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.45);
+    keyLight.position.set(3.2, 4.5, 4.8);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.35);
+    rimLight.position.set(-4.0, 2.2, -3.0);
+    scene.add(rimLight);
+
+    const crimsonKick = new THREE.PointLight(0xe31837, 0.85, 7);
+    crimsonKick.position.set(2.4, -0.8, 2.2);
+    scene.add(crimsonKick);
+
+    const textures = createPbrRobotTextures(THREE);
+    const rig = buildDetailedRobotRig(THREE, textures);
+    scene.add(rig.rootGroup);
+
+    // Swap SVG fallback out cleanly once PBR scene is ready
+    btn.innerHTML = '';
+    btn.appendChild(canvas);
+    btn.classList.add('is-webgl');
+
+    // Interactive pointer tracking state (clamped subtle look-at)
+    let targetYaw = 0.08;
+    let targetPitch = 0;
+    let isHovered = false;
+
+    if (!reducedMotion) {
+      window.addEventListener('pointermove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = (e.clientX - cx) / Math.max(window.innerWidth * 0.55, 220);
+        const dy = (e.clientY - cy) / Math.max(window.innerHeight * 0.55, 220);
+        targetYaw = Math.max(-0.28, Math.min(0.32, dx * 0.35));
+        targetPitch = Math.max(-0.14, Math.min(0.16, dy * 0.22));
+      }, { passive: true });
+      btn.addEventListener('pointerenter', () => { isHovered = true; });
+      btn.addEventListener('pointerleave', () => { isHovered = false; });
+    }
+
+    window.addEventListener('resize', () => {
+      const nw = Math.max(btn.clientWidth || 92, 64);
+      const nh = Math.max(btn.clientHeight || 108, 74);
+      camera.aspect = nw / nh;
+      camera.updateProjectionMatrix();
+      renderer.setSize(nw, nh, false);
+    });
+
+    // Initial friendly pose
+    rig.rightArm.armRoot.rotation.z = 0.32;
+    rig.rightArm.elbowGroup.rotation.z = 0.45;
+    rig.rightArm.elbowGroup.rotation.x = -0.35;
+    rig.leftArm.armRoot.rotation.z = -0.14;
+    rig.leftArm.elbowGroup.rotation.x = -0.15;
+
+    if (reducedMotion) {
+      renderer.render(scene, camera);
+      return;
+    }
+
+    let rafId = null;
+    const startTime = performance.now();
+
+    function animate(now) {
+      rafId = requestAnimationFrame(animate);
+      if (document.hidden || btn.classList.contains('robot-hidden')) return;
+
+      const t = (now - startTime) * 0.001;
+
+      // Smooth levitation hover + shadow inverse pulse
+      const hoverY = Math.sin(t * 2.1) * 0.085;
+      rig.hoverGroup.position.y = hoverY;
+      const shScale = 1 - hoverY * 1.4;
+      rig.shadowMesh.scale.set(shScale, shScale, 1);
+
+      // Gentle torso sway & spinning hover thruster rotor
+      rig.torsoGroup.rotation.y = Math.sin(t * 0.9) * 0.06;
+      rig.turbineRotor.rotation.y = t * 6.5;
+
+      // Interactive cursor head tracking + micro-nod
+      rig.headGroup.rotation.y += (targetYaw + Math.sin(t * 1.1) * 0.05 - rig.headGroup.rotation.y) * 0.08;
+      rig.headGroup.rotation.x += (targetPitch + Math.sin(t * 1.8) * 0.03 - rig.headGroup.rotation.x) * 0.08;
+
+      // Periodic smooth eye blink
+      const blinkCycle = t % 4.6;
+      const eyeScaleY = (blinkCycle > 4.42 && blinkCycle < 4.56) ? 0.14 : 1.0;
+      rig.leftEye.scale.y += (eyeScaleY - rig.leftEye.scale.y) * 0.45;
+      rig.rightEye.scale.y = rig.leftEye.scale.y;
+
+      // Articulated wave on right arm (extra cheerful wave on hover)
+      const waveAmp = isHovered ? 0.34 : 0.16;
+      const waveSpd = isHovered ? 5.6 : 2.6;
+      rig.rightArm.armRoot.rotation.z = 0.28 + Math.sin(t * 1.6) * 0.08;
+      rig.rightArm.elbowGroup.rotation.z = 0.42 + Math.sin(t * waveSpd) * waveAmp;
+      rig.rightArm.elbowGroup.rotation.x = isHovered ? -0.68 : -0.35;
+
+      // Left arm calm idle counterbalance
+      rig.leftArm.armRoot.rotation.z = -0.14 - Math.sin(t * 1.6) * 0.05;
+      rig.leftArm.elbowGroup.rotation.x = -0.18 + Math.cos(t * 1.4) * 0.06;
+
+      // Subtle core reactor pulse (gentle, well within WCAG limits)
+      const pulse = 1.9 + Math.sin(t * 2.4) * 0.35;
+      rig.coreHalo.material.emissiveIntensity = isHovered ? pulse + 0.6 : pulse;
+      rig.plasmaRing.material.emissiveIntensity = pulse;
+
+      renderer.render(scene, camera);
+    }
+
+    rafId = requestAnimationFrame(animate);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !rafId) {
+        rafId = requestAnimationFrame(animate);
+      }
+    });
+  }
+
+  if (window.THREE) {
+    startScene();
+    return;
+  }
+
+  const existingScript = document.querySelector('script[data-threejs-pbr]');
+  if (existingScript) {
+    existingScript.addEventListener('load', startScene, { once: true });
+    return;
+  }
+
+  const script = document.createElement('script');
+  script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  script.async = true;
+  script.crossOrigin = 'anonymous';
+  script.setAttribute('data-threejs-pbr', '1');
+  script.addEventListener('load', startScene, { once: true });
+  document.head.appendChild(script);
+}
 
