@@ -408,7 +408,7 @@ if ('serviceWorker' in navigator) {
     if ('caches' in window) {
       caches.delete('dk-dtdc-cache-v1').catch(() => {});
     }
-    navigator.serviceWorker.register('/sw.js?v=89').then((reg) => {
+    navigator.serviceWorker.register('/sw.js?v=90').then((reg) => {
       if (reg && typeof reg.update === 'function') reg.update().catch(() => {});
     }).catch(() => {});
   });
