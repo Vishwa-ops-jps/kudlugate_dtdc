@@ -408,7 +408,7 @@ if ('serviceWorker' in navigator) {
     if ('caches' in window) {
       caches.delete('dk-dtdc-cache-v1').catch(() => {});
     }
-    navigator.serviceWorker.register('/sw.js?v=87').then((reg) => {
+    navigator.serviceWorker.register('/sw.js?v=88').then((reg) => {
       if (reg && typeof reg.update === 'function') reg.update().catch(() => {});
     }).catch(() => {});
   });
@@ -2179,13 +2179,340 @@ function buildDetailedRobotRig(THREE, textures) {
 }
 
 /**
- * Mounts the WebGL PBR 3D Companion Robot inside the #ai-float button with graceful SVG fallback.
+ * Creates a glossy wet-surface planar reflection floor disc with animated raindrop ripples.
+ */
+function createPlanarReflectiveFloor(THREE, floorY) {
+  const geo = new THREE.CircleGeometry(1.56, 48);
+  const mat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms: {
+      uPlanarMap: { value: null },
+      uTextureMatrix: { value: new THREE.Matrix4() },
+      uTime: { value: 0 }
+    },
+    vertexShader: `
+      uniform mat4 uTextureMatrix;
+      varying vec4 vReflectUv;
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        vec4 worldPos = modelMatrix * vec4(position, 1.0);
+        vReflectUv = uTextureMatrix * worldPos;
+        gl_Position = projectionMatrix * viewMatrix * worldPos;
+      }
+    `,
+    fragmentShader: `
+      uniform sampler2D uPlanarMap;
+      uniform float uTime;
+      varying vec4 vReflectUv;
+      varying vec2 vUv;
+      void main() {
+        vec2 centered = vUv * 2.0 - 1.0;
+        float r = length(centered);
+        if (r > 1.0) discard;
+
+        // Animated dual-frequency concentric raindrop ripple perturbation
+        float rippleA = sin(r * 34.0 - uTime * 5.2) * smoothstep(0.95, 0.1, r);
+        float rippleB = cos(length(centered - vec2(0.32, -0.22)) * 42.0 - uTime * 6.4) * smoothstep(0.65, 0.0, length(centered - vec2(0.32, -0.22)));
+        float rippleC = sin(length(centered - vec2(-0.36, 0.24)) * 38.0 - uTime * 5.8 + 1.4) * smoothstep(0.6, 0.0, length(centered - vec2(-0.36, 0.24)));
+        vec2 distort = vec2(rippleA * 0.011 + rippleB * 0.009, rippleA * 0.008 + rippleC * 0.01);
+
+        vec2 projUv = vReflectUv.xy / max(vReflectUv.w, 0.0001);
+        vec4 refl = texture2D(uPlanarMap, clamp(projUv + distort, 0.002, 0.998));
+
+        // Wet obsidian puddle tint + Fresnel gloss + thruster cyan pool reflection
+        float edgeFade = smoothstep(1.0, 0.24, r);
+        float centerGlow = smoothstep(0.68, 0.0, r);
+        vec3 wetBase = vec3(0.03, 0.09, 0.19) + vec3(0.04, 0.26, 0.42) * centerGlow * 0.55;
+        vec3 rippleSheen = vec3(0.22, 0.56, 0.85) * max(0.0, rippleA + rippleB * 0.7) * 0.22 * edgeFade;
+
+        vec3 reflectedRgb = refl.rgb * (0.72 + 0.28 * centerGlow);
+        vec3 finalRgb = mix(wetBase, reflectedRgb, clamp(refl.a * 0.78, 0.0, 0.78)) + rippleSheen;
+        float finalAlpha = clamp((0.36 * edgeFade + refl.a * 0.52 * edgeFade), 0.0, 0.88);
+        gl_FragColor = vec4(finalRgb, finalAlpha);
+      }
+    `
+  });
+
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.set(0, floorY, 0);
+  return { mesh, mat };
+}
+
+/**
+ * Creates 3D wind-slanted atmospheric rain streaks and expanding puddle splash rings.
+ */
+function createRainAndSplashSystem(THREE, floorY) {
+  const DROP_COUNT = 72;
+  const positions = new Float32Array(DROP_COUNT * 6);
+  const meta = [];
+
+  for (let i = 0; i < DROP_COUNT; i++) {
+    const x = (Math.random() - 0.5) * 3.1;
+    const y = -1.35 + Math.random() * 3.1;
+    const z = -0.8 + Math.random() * 2.1;
+    const speed = 3.4 + Math.random() * 1.9;
+    const len = 0.24 + Math.random() * 0.16;
+    meta.push({ x, y, z, speed, len });
+  }
+
+  const lineGeo = new THREE.BufferGeometry();
+  lineGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  const lineMat = new THREE.LineBasicMaterial({
+    color: 0xbae6fd,
+    transparent: true,
+    opacity: 0.42
+  });
+  const lines = new THREE.LineSegments(lineGeo, lineMat);
+
+  // Expanding concentric splash rings on the wet floor
+  const splashes = [];
+  const splashGroup = new THREE.Group();
+  for (let s = 0; s < 6; s++) {
+    const rMat = new THREE.MeshBasicMaterial({
+      color: 0x7dd3fc,
+      transparent: true,
+      opacity: 0.0,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    const rMesh = new THREE.Mesh(new THREE.RingGeometry(0.06, 0.088, 24), rMat);
+    rMesh.rotation.x = -Math.PI / 2;
+    rMesh.position.set((Math.random() - 0.5) * 1.8, floorY + 0.015, (Math.random() - 0.5) * 1.5);
+    splashGroup.add(rMesh);
+    splashes.push({ mesh: rMesh, mat: rMat, phase: s / 6 });
+  }
+
+  const group = new THREE.Group();
+  group.add(lines);
+  group.add(splashGroup);
+
+  function update(dt) {
+    const posAttr = lineGeo.getAttribute('position');
+    const arr = posAttr.array;
+    const windSlope = -0.14;
+    for (let i = 0; i < DROP_COUNT; i++) {
+      const d = meta[i];
+      d.y -= d.speed * dt;
+      d.x += windSlope * d.speed * dt;
+      if (d.y < floorY) {
+        d.y = 1.75 + Math.random() * 0.45;
+        d.x = (Math.random() - 0.5) * 3.1 + 0.25;
+        d.z = -0.8 + Math.random() * 2.1;
+      }
+      const idx = i * 6;
+      arr[idx] = d.x;
+      arr[idx + 1] = d.y;
+      arr[idx + 2] = d.z;
+      arr[idx + 3] = d.x - windSlope * d.len;
+      arr[idx + 4] = d.y + d.len;
+      arr[idx + 5] = d.z;
+    }
+    posAttr.needsUpdate = true;
+
+    for (let s = 0; s < splashes.length; s++) {
+      const sp = splashes[s];
+      sp.phase += dt * 1.35;
+      if (sp.phase >= 1.0) {
+        sp.phase -= 1.0;
+        sp.mesh.position.set((Math.random() - 0.5) * 1.9, floorY + 0.015, (Math.random() - 0.5) * 1.5);
+      }
+      const sc = 0.55 + sp.phase * 2.6;
+      sp.mesh.scale.set(sc, sc, 1);
+      sp.mat.opacity = (1.0 - sp.phase) * 0.36;
+    }
+  }
+
+  update(0.016);
+  return { group, update };
+}
+
+/**
+ * Self-contained WebGL multi-pass Emissive Bloom + ACES Filmic Color Grading composer.
+ */
+function createPbrPostPipeline(THREE, renderer, width, height) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const rw = Math.max(Math.floor(width * dpr), 64);
+  const rh = Math.max(Math.floor(height * dpr), 64);
+  const bw = Math.max(Math.floor(rw * 0.5), 32);
+  const bh = Math.max(Math.floor(rh * 0.5), 32);
+
+  function makeRT(tw, th) {
+    return new THREE.WebGLRenderTarget(tw, th, {
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+      format: THREE.RGBAFormat,
+      type: THREE.UnsignedByteType,
+      depthBuffer: true,
+      stencilBuffer: false
+    });
+  }
+
+  const sceneRT = makeRT(rw, rh);
+  const bloomA = makeRT(bw, bh);
+  const bloomB = makeRT(bw, bh);
+
+  const postScene = new THREE.Scene();
+  const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const quadGeo = new THREE.PlaneGeometry(2, 2);
+
+  const extractMat = new THREE.ShaderMaterial({
+    uniforms: {
+      tScene: { value: sceneRT.texture },
+      uThreshold: { value: 0.66 }
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
+    `,
+    fragmentShader: `
+      uniform sampler2D tScene;
+      uniform float uThreshold;
+      varying vec2 vUv;
+      void main() {
+        vec4 tex = texture2D(tScene, vUv);
+        vec3 col = tex.a > 0.004 ? tex.rgb / tex.a : vec3(0.0);
+        float bright = max(col.r, max(col.g, col.b));
+        float soft = smoothstep(uThreshold, uThreshold + 0.34, bright);
+        gl_FragColor = vec4(col * soft * tex.a, 1.0);
+      }
+    `
+  });
+
+  const blurMat = new THREE.ShaderMaterial({
+    uniforms: {
+      tDiffuse: { value: null },
+      uDirection: { value: new THREE.Vector2(1.0 / bw, 0.0) }
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
+    `,
+    fragmentShader: `
+      uniform sampler2D tDiffuse;
+      uniform vec2 uDirection;
+      varying vec2 vUv;
+      void main() {
+        vec3 sum = texture2D(tDiffuse, vUv).rgb * 0.227027;
+        sum += texture2D(tDiffuse, vUv + uDirection * 1.3846).rgb * 0.316216;
+        sum += texture2D(tDiffuse, vUv - uDirection * 1.3846).rgb * 0.316216;
+        sum += texture2D(tDiffuse, vUv + uDirection * 3.2308).rgb * 0.070270;
+        sum += texture2D(tDiffuse, vUv - uDirection * 3.2308).rgb * 0.070270;
+        gl_FragColor = vec4(sum, 1.0);
+      }
+    `
+  });
+
+  const compositeMat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+    uniforms: {
+      tScene: { value: sceneRT.texture },
+      tBloom: { value: bloomA.texture },
+      uBloomStrength: { value: 1.28 }
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
+    `,
+    fragmentShader: `
+      uniform sampler2D tScene;
+      uniform sampler2D tBloom;
+      uniform float uBloomStrength;
+      varying vec2 vUv;
+
+      vec3 acesFilm(vec3 x) {
+        return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+      }
+
+      void main() {
+        vec4 sTex = texture2D(tScene, vUv);
+        vec3 bloom = texture2D(tBloom, vUv).rgb * uBloomStrength;
+
+        vec3 base = sTex.a > 0.004 ? sTex.rgb / sTex.a : vec3(0.0);
+
+        // Rainy-night cinematic color grading: cool sapphire shadows + crisp cyan/crimson vibrance
+        float luma = dot(base, vec3(0.2126, 0.7152, 0.0722));
+        vec3 shadowTint = vec3(0.90, 0.97, 1.12);
+        vec3 highTint   = vec3(1.03, 1.02, 1.04);
+        base *= mix(shadowTint, highTint, smoothstep(0.05, 0.85, luma));
+
+        // Gentle filmic contrast + saturation boost
+        base = mix(vec3(luma), base, 1.14);
+        base = clamp((base - 0.5) * 1.07 + 0.5, 0.0, 1.2);
+
+        vec3 gradedBase = acesFilm(base);
+        vec3 finalRgb = gradedBase * sTex.a + bloom;
+        float bloomAlpha = clamp(max(bloom.r, max(bloom.g, bloom.b)) * 0.82, 0.0, 1.0);
+        float outAlpha = clamp(max(sTex.a, bloomAlpha), 0.0, 1.0);
+        gl_FragColor = vec4(finalRgb, outAlpha);
+      }
+    `
+  });
+
+  const quad = new THREE.Mesh(quadGeo, extractMat);
+  postScene.add(quad);
+
+  function render(mainScene, mainCam) {
+    renderer.setRenderTarget(sceneRT);
+    renderer.setClearColor(0x000000, 0);
+    renderer.clear();
+    renderer.render(mainScene, mainCam);
+
+    // 1. Threshold emissive highlights
+    quad.material = extractMat;
+    renderer.setRenderTarget(bloomA);
+    renderer.clear();
+    renderer.render(postScene, postCam);
+
+    // 2. Separable 2-pass Gaussian blur (wide smooth emissive halo)
+    const cw = Math.max(Math.floor(bloomA.width), 32);
+    const ch = Math.max(Math.floor(bloomA.height), 32);
+    for (let pass = 0; pass < 2; pass++) {
+      quad.material = blurMat;
+      blurMat.uniforms.tDiffuse.value = bloomA.texture;
+      blurMat.uniforms.uDirection.value.set((pass + 1) / cw, 0);
+      renderer.setRenderTarget(bloomB);
+      renderer.clear();
+      renderer.render(postScene, postCam);
+
+      blurMat.uniforms.tDiffuse.value = bloomB.texture;
+      blurMat.uniforms.uDirection.value.set(0, (pass + 1) / ch);
+      renderer.setRenderTarget(bloomA);
+      renderer.clear();
+      renderer.render(postScene, postCam);
+    }
+
+    // 3. Final composite + filmic color grading to transparent screen canvas
+    quad.material = compositeMat;
+    renderer.setRenderTarget(null);
+    renderer.clear();
+    renderer.render(postScene, postCam);
+  }
+
+  function resize(newW, newH) {
+    const ndpr = Math.min(window.devicePixelRatio || 1, 2);
+    const nrw = Math.max(Math.floor(newW * ndpr), 64);
+    const nrh = Math.max(Math.floor(newH * ndpr), 64);
+    sceneRT.setSize(nrw, nrh);
+    bloomA.setSize(Math.max(Math.floor(nrw * 0.5), 32), Math.max(Math.floor(nrh * 0.5), 32));
+    bloomB.setSize(Math.max(Math.floor(nrw * 0.5), 32), Math.max(Math.floor(nrh * 0.5), 32));
+  }
+
+  return { render, resize };
+}
+
+/**
+ * Mounts the WebGL PBR 3D Companion Robot inside #ai-float with planar reflections,
+ * emissive bloom, filmic color grading, and 3D rain.
  */
 function initPbrRobot3D(btn) {
   if (!btn || btn.dataset.pbrMounted) return;
   btn.dataset.pbrMounted = '1';
 
-  // Detect WebGL capability safely
   try {
     const testCanvas = document.createElement('canvas');
     const gl = testCanvas.getContext('webgl') || testCanvas.getContext('experimental-webgl');
@@ -2206,13 +2533,12 @@ function initPbrRobot3D(btn) {
       return;
     }
 
-    const w = Math.max(btn.clientWidth || 92, 64);
-    const h = Math.max(btn.clientHeight || 108, 74);
+    const w = Math.max(btn.clientWidth || 116, 72);
+    const h = Math.max(btn.clientHeight || 134, 84);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(w, h, false);
-    renderer.outputEncoding = THREE.sRGBEncoding;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.22;
+    renderer.setClearColor(0x000000, 0);
+    renderer.autoClear = false;
 
     const canvas = renderer.domElement;
     canvas.className = 'robot-3d-canvas';
@@ -2222,21 +2548,22 @@ function initPbrRobot3D(btn) {
     scene.environment = createPbrStudioEnv(THREE, renderer);
 
     const camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 30);
-    camera.position.set(0, 0.05, 5.15);
+    camera.position.set(0, 0.25, 5.55);
+    camera.lookAt(0, -0.26, 0);
 
-    // Three-point physical studio lighting
-    const hemi = new THREE.HemisphereLight(0xe0f2fe, 0x0c2340, 0.85);
+    // Three-point rainy-night studio lighting
+    const hemi = new THREE.HemisphereLight(0xdbeafe, 0x071a30, 0.92);
     scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.45);
-    keyLight.position.set(3.2, 4.5, 4.8);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.48);
+    keyLight.position.set(3.2, 4.6, 4.8);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.35);
-    rimLight.position.set(-4.0, 2.2, -3.0);
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.55);
+    rimLight.position.set(-4.2, 2.4, -2.8);
     scene.add(rimLight);
 
-    const crimsonKick = new THREE.PointLight(0xe31837, 0.85, 7);
+    const crimsonKick = new THREE.PointLight(0xe31837, 0.95, 7);
     crimsonKick.position.set(2.4, -0.8, 2.2);
     scene.add(crimsonKick);
 
@@ -2244,12 +2571,39 @@ function initPbrRobot3D(btn) {
     const rig = buildDetailedRobotRig(THREE, textures);
     scene.add(rig.rootGroup);
 
-    // Swap SVG fallback out cleanly once PBR scene is ready
+    // Planar reflective wet puddle floor + real-time mirrored render target
+    const FLOOR_Y = -1.42;
+    rig.shadowMesh.position.y = FLOOR_Y + 0.008;
+    const planarRT = new THREE.WebGLRenderTarget(256, 256, {
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+      format: THREE.RGBAFormat
+    });
+    const wetFloor = createPlanarReflectiveFloor(THREE, FLOOR_Y);
+    wetFloor.mat.uniforms.uPlanarMap.value = planarRT.texture;
+    scene.add(wetFloor.mesh);
+
+    const reflectCam = new THREE.PerspectiveCamera(34, w / h, 0.1, 30);
+    const biasMatrix = new THREE.Matrix4().set(
+      0.5, 0, 0, 0.5,
+      0, 0.5, 0, 0.5,
+      0, 0, 0.5, 0.5,
+      0, 0, 0, 1
+    );
+    const texMatrix = new THREE.Matrix4();
+
+    // 3D rain streaks & splash rings
+    const rainSystem = createRainAndSplashSystem(THREE, FLOOR_Y);
+    scene.add(rainSystem.group);
+
+    // Self-contained Emissive Bloom + Color Grading composer
+    const composer = createPbrPostPipeline(THREE, renderer, w, h);
+
+    // Swap SVG fallback out cleanly once PBR pipeline is ready
     btn.innerHTML = '';
     btn.appendChild(canvas);
     btn.classList.add('is-webgl');
 
-    // Interactive pointer tracking state (clamped subtle look-at)
     let targetYaw = 0.08;
     let targetPitch = 0;
     let isHovered = false;
@@ -2269,76 +2623,117 @@ function initPbrRobot3D(btn) {
     }
 
     window.addEventListener('resize', () => {
-      const nw = Math.max(btn.clientWidth || 92, 64);
-      const nh = Math.max(btn.clientHeight || 108, 74);
+      const nw = Math.max(btn.clientWidth || 116, 72);
+      const nh = Math.max(btn.clientHeight || 134, 84);
       camera.aspect = nw / nh;
       camera.updateProjectionMatrix();
+      reflectCam.aspect = nw / nh;
+      reflectCam.updateProjectionMatrix();
       renderer.setSize(nw, nh, false);
+      composer.resize(nw, nh);
     });
 
-    // Initial friendly pose
     rig.rightArm.armRoot.rotation.z = 0.32;
     rig.rightArm.elbowGroup.rotation.z = 0.45;
     rig.rightArm.elbowGroup.rotation.x = -0.35;
     rig.leftArm.armRoot.rotation.z = -0.14;
     rig.leftArm.elbowGroup.rotation.x = -0.15;
 
+    function renderFrame(elapsedSec) {
+      // Pass A: Planar reflection render from mirrored camera across FLOOR_Y
+      wetFloor.mesh.visible = false;
+      rainSystem.group.visible = false;
+      rig.shadowMesh.visible = false;
+
+      reflectCam.position.set(camera.position.x, 2 * FLOOR_Y - camera.position.y, camera.position.z);
+      reflectCam.up.set(0, 1, 0);
+      reflectCam.lookAt(0, 2 * FLOOR_Y - (-0.26), 0);
+      reflectCam.updateMatrixWorld();
+
+      texMatrix.copy(biasMatrix);
+      texMatrix.multiply(reflectCam.projectionMatrix);
+      texMatrix.multiply(reflectCam.matrixWorldInverse);
+      wetFloor.mat.uniforms.uTextureMatrix.value.copy(texMatrix);
+      wetFloor.mat.uniforms.uTime.value = elapsedSec;
+
+      renderer.setRenderTarget(planarRT);
+      renderer.setClearColor(0x000000, 0);
+      renderer.clear();
+      renderer.render(scene, reflectCam);
+
+      wetFloor.mesh.visible = true;
+      rainSystem.group.visible = true;
+      rig.shadowMesh.visible = true;
+
+      // Pass B: Scene + Emissive Bloom + Filmic Color Grading to canvas
+      composer.render(scene, camera);
+    }
+
     if (reducedMotion) {
-      renderer.render(scene, camera);
+      renderFrame(0.4);
       return;
     }
 
     let rafId = null;
-    const startTime = performance.now();
+    let lastNow = performance.now();
+    const startTime = lastNow;
 
     function animate(now) {
       rafId = requestAnimationFrame(animate);
-      if (document.hidden || btn.classList.contains('robot-hidden')) return;
+      if (document.hidden || btn.classList.contains('robot-hidden')) {
+        lastNow = now;
+        return;
+      }
 
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) * 0.001));
+      lastNow = now;
       const t = (now - startTime) * 0.001;
 
-      // Smooth levitation hover + shadow inverse pulse
+      // Hover levitation + contact shadow scale
       const hoverY = Math.sin(t * 2.1) * 0.085;
       rig.hoverGroup.position.y = hoverY;
       const shScale = 1 - hoverY * 1.4;
       rig.shadowMesh.scale.set(shScale, shScale, 1);
 
-      // Gentle torso sway & spinning hover thruster rotor
+      // Gentle torso sway & spinning thruster turbine
       rig.torsoGroup.rotation.y = Math.sin(t * 0.9) * 0.06;
       rig.turbineRotor.rotation.y = t * 6.5;
 
-      // Interactive cursor head tracking + micro-nod
+      // Cursor tracking + subtle head bob
       rig.headGroup.rotation.y += (targetYaw + Math.sin(t * 1.1) * 0.05 - rig.headGroup.rotation.y) * 0.08;
       rig.headGroup.rotation.x += (targetPitch + Math.sin(t * 1.8) * 0.03 - rig.headGroup.rotation.x) * 0.08;
 
-      // Periodic smooth eye blink
+      // Smooth blink
       const blinkCycle = t % 4.6;
       const eyeScaleY = (blinkCycle > 4.42 && blinkCycle < 4.56) ? 0.14 : 1.0;
       rig.leftEye.scale.y += (eyeScaleY - rig.leftEye.scale.y) * 0.45;
       rig.rightEye.scale.y = rig.leftEye.scale.y;
 
-      // Articulated wave on right arm (extra cheerful wave on hover)
+      // Articulated wave
       const waveAmp = isHovered ? 0.34 : 0.16;
       const waveSpd = isHovered ? 5.6 : 2.6;
       rig.rightArm.armRoot.rotation.z = 0.28 + Math.sin(t * 1.6) * 0.08;
       rig.rightArm.elbowGroup.rotation.z = 0.42 + Math.sin(t * waveSpd) * waveAmp;
       rig.rightArm.elbowGroup.rotation.x = isHovered ? -0.68 : -0.35;
 
-      // Left arm calm idle counterbalance
       rig.leftArm.armRoot.rotation.z = -0.14 - Math.sin(t * 1.6) * 0.05;
       rig.leftArm.elbowGroup.rotation.x = -0.18 + Math.cos(t * 1.4) * 0.06;
 
-      // Subtle core reactor pulse (gentle, well within WCAG limits)
-      const pulse = 1.9 + Math.sin(t * 2.4) * 0.35;
-      rig.coreHalo.material.emissiveIntensity = isHovered ? pulse + 0.6 : pulse;
-      rig.plasmaRing.material.emissiveIntensity = pulse;
+      // Emissive bloom pulse
+      const pulse = 2.05 + Math.sin(t * 2.4) * 0.35;
+      rig.coreHalo.material.emissiveIntensity = isHovered ? pulse + 0.65 : pulse;
+      rig.plasmaRing.material.emissiveIntensity = pulse + 0.25;
 
-      renderer.render(scene, camera);
+      // Update 3D rain + puddle splash ripples
+      rainSystem.update(dt);
+
+      renderFrame(t);
     }
 
     rafId = requestAnimationFrame(animate);
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && !rafId) {
+        lastNow = performance.now();
         rafId = requestAnimationFrame(animate);
       }
     });
